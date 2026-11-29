@@ -114,14 +114,17 @@ button:active {
   letter-spacing: 0.5px;
   color: #888888;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 4px 8px;
 }
 
 .filter-checkboxes {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px 8px;
 }
 
 .filter-label,
@@ -209,9 +212,27 @@ button:active {
   cursor: pointer;
 }
 
-.file-filter-row select:focus {
+.file-filter-row select:focus,
+.file-filter-row input[type="number"]:focus {
   outline: none;
   border-color: #63b3ed;
+}
+
+.label-count-filter-row input[type="number"] {
+  width: 58px;
+  flex-shrink: 0;
+  background-color: #27272a;
+  border: 1px solid #3f3f46;
+  color: #e4e4e7;
+  font-size: 11px;
+  font-family: monospace;
+  padding: 3px 6px;
+  border-radius: 3px;
+}
+
+.label-count-filter-row input[type="number"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .btn-favorite {
@@ -287,6 +308,21 @@ button:active {
 
 .badge-fav {
   font-size: 12px;
+}
+
+.badge-ai {
+  font-size: 11px;
+  color: #ecc94b;
+}
+
+.badge-count {
+  font-size: 10px;
+  color: #a0aec0;
+  background-color: #2d3748;
+  border: 1px solid #4a5568;
+  border-radius: 8px;
+  padding: 0 5px;
+  line-height: 15px;
 }
 
 .badge-annot {

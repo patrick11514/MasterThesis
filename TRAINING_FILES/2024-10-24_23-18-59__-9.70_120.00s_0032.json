@@ -41,7 +41,8 @@
           1111.0
         ]
       ],
-      "confidence": 0.279
+      "confidence": 0.279,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_1",
@@ -73,7 +74,8 @@
           395.0
         ]
       ],
-      "confidence": 0.201
+      "confidence": 0.201,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_2",
@@ -117,7 +119,8 @@
           1779.0
         ]
       ],
-      "confidence": 0.156
+      "confidence": 0.156,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_3",
@@ -149,7 +152,8 @@
           1785.0
         ]
       ],
-      "confidence": 0.146
+      "confidence": 0.146,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_4",
@@ -181,7 +185,8 @@
           920.0
         ]
       ],
-      "confidence": 0.144
+      "confidence": 0.144,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_5",
@@ -213,7 +218,8 @@
           1380.0
         ]
       ],
-      "confidence": 0.136
+      "confidence": 0.136,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_6",
@@ -277,7 +283,8 @@
           460.0
         ]
       ],
-      "confidence": 0.127
+      "confidence": 0.127,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_7",
@@ -309,7 +316,8 @@
           1707.0
         ]
       ],
-      "confidence": 0.125
+      "confidence": 0.125,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_8",
@@ -341,7 +349,8 @@
           0.0
         ]
       ],
-      "confidence": 0.123
+      "confidence": 0.123,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_10",
@@ -373,7 +382,8 @@
           854.0
         ]
       ],
-      "confidence": 0.104
+      "confidence": 0.104,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_11",
@@ -421,7 +431,8 @@
           397.0
         ]
       ],
-      "confidence": 0.102
+      "confidence": 0.102,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_12",
@@ -453,7 +464,8 @@
           321.0
         ]
       ],
-      "confidence": 0.097
+      "confidence": 0.097,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_13",
@@ -541,7 +553,8 @@
           1648.0
         ]
       ],
-      "confidence": 0.096
+      "confidence": 0.096,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_14",
@@ -573,7 +586,8 @@
           0.0
         ]
       ],
-      "confidence": 0.096
+      "confidence": 0.096,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_15",
@@ -605,7 +619,8 @@
           884.0
         ]
       ],
-      "confidence": 0.088
+      "confidence": 0.088,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_16",
@@ -669,7 +684,8 @@
           1565.0
         ]
       ],
-      "confidence": 0.087
+      "confidence": 0.087,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_17",
@@ -701,7 +717,8 @@
           471.0
         ]
       ],
-      "confidence": 0.085
+      "confidence": 0.085,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_18",
@@ -749,7 +766,8 @@
           857.0
         ]
       ],
-      "confidence": 0.083
+      "confidence": 0.083,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_19",
@@ -813,7 +831,8 @@
           982.0
         ]
       ],
-      "confidence": 0.082
+      "confidence": 0.082,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_20",
@@ -845,7 +864,8 @@
           1804.0
         ]
       ],
-      "confidence": 0.082
+      "confidence": 0.082,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_21",
@@ -957,7 +977,8 @@
           2040.0
         ]
       ],
-      "confidence": 0.081
+      "confidence": 0.081,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_22",
@@ -989,7 +1010,8 @@
           1730.0
         ]
       ],
-      "confidence": 0.078
+      "confidence": 0.078,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_23",
@@ -1057,7 +1079,8 @@
           998.0
         ]
       ],
-      "confidence": 0.074
+      "confidence": 0.074,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_24",
@@ -1185,7 +1208,8 @@
           1571.0
         ]
       ],
-      "confidence": 0.073
+      "confidence": 0.073,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_25",
@@ -1217,7 +1241,8 @@
           1417.0
         ]
       ],
-      "confidence": 0.071
+      "confidence": 0.071,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_26",
@@ -1249,7 +1274,8 @@
           885.0
         ]
       ],
-      "confidence": 0.071
+      "confidence": 0.071,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_27",
@@ -1281,7 +1307,8 @@
           0.0
         ]
       ],
-      "confidence": 0.067
+      "confidence": 0.067,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_28",
@@ -1345,7 +1372,8 @@
           721.0
         ]
       ],
-      "confidence": 0.065
+      "confidence": 0.065,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_29",
@@ -1377,7 +1405,8 @@
           464.0
         ]
       ],
-      "confidence": 0.064
+      "confidence": 0.064,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_30",
@@ -1409,7 +1438,8 @@
           1767.0
         ]
       ],
-      "confidence": 0.061
+      "confidence": 0.061,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_31",
@@ -1441,7 +1471,8 @@
           919.0
         ]
       ],
-      "confidence": 0.06
+      "confidence": 0.06,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_32",
@@ -1473,7 +1504,8 @@
           225.0
         ]
       ],
-      "confidence": 0.057
+      "confidence": 0.057,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_33",
@@ -1521,7 +1553,8 @@
           569.0
         ]
       ],
-      "confidence": 0.057
+      "confidence": 0.057,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_34",
@@ -1557,7 +1590,8 @@
           1435.0
         ]
       ],
-      "confidence": 0.055
+      "confidence": 0.055,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_35",
@@ -1593,7 +1627,8 @@
           476.0
         ]
       ],
-      "confidence": 0.055
+      "confidence": 0.055,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_36",
@@ -1625,7 +1660,8 @@
           461.0
         ]
       ],
-      "confidence": 0.055
+      "confidence": 0.055,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_37",
@@ -1701,7 +1737,8 @@
           353.0
         ]
       ],
-      "confidence": 0.054
+      "confidence": 0.054,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_38",
@@ -1845,7 +1882,8 @@
           273.0
         ]
       ],
-      "confidence": 0.054
+      "confidence": 0.054,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_39",
@@ -1917,7 +1955,8 @@
           1281.0
         ]
       ],
-      "confidence": 0.053
+      "confidence": 0.053,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_40",
@@ -1957,7 +1996,8 @@
           1811.0
         ]
       ],
-      "confidence": 0.051
+      "confidence": 0.051,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_41",
@@ -1989,7 +2029,8 @@
           1541.0
         ]
       ],
-      "confidence": 0.051
+      "confidence": 0.051,
+      "thickness": 16.0
     },
     {
       "id": "box_ai_1791562446198_42",
@@ -2109,7 +2150,24 @@
           460.0
         ]
       ],
-      "confidence": 0.05
+      "confidence": 0.05,
+      "thickness": 16.0
+    },
+    {
+      "id": "full_1795969206951",
+      "label": "star_trail",
+      "type": "box",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 3840.0,
+      "height": 2160.0,
+      "x1": null,
+      "y1": null,
+      "x2": null,
+      "y2": null,
+      "points": null,
+      "confidence": null,
+      "thickness": 16.0
     }
   ]
 }

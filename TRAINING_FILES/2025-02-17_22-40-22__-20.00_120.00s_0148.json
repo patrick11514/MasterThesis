@@ -5,36 +5,23 @@
   "global_star_trailing": false,
   "global_cloud": false,
   "is_clean": false,
+  "favorite": false,
   "boxes": [
     {
-      "id": "b_1791541073525",
+      "id": "full_1795969592857",
       "label": "cloud",
       "type": "box",
-      "x": -551.0,
-      "y": -510.0,
-      "width": 2944.0,
-      "height": 3170.0,
+      "x": 0.0,
+      "y": 0.0,
+      "width": 3840.0,
+      "height": 2160.0,
       "x1": null,
       "y1": null,
       "x2": null,
       "y2": null,
       "points": null,
-      "confidence": null
-    },
-    {
-      "id": "b_1791541074696",
-      "label": "cloud",
-      "type": "box",
-      "x": 3167.0,
-      "y": -369.0,
-      "width": 1097.0,
-      "height": 2787.0,
-      "x1": null,
-      "y1": null,
-      "x2": null,
-      "y2": null,
-      "points": null,
-      "confidence": null
+      "confidence": null,
+      "thickness": 16.0
     }
   ]
 }

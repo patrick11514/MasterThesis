@@ -4,40 +4,7 @@
   "height": 2160,
   "global_star_trailing": false,
   "global_cloud": false,
-  "is_clean": false,
+  "is_clean": true,
   "favorite": false,
-  "boxes": [
-    {
-      "id": "poly_1791546771077",
-      "label": "cloud",
-      "type": "polygon",
-      "x": 2453.0,
-      "y": -186.0,
-      "width": 1993.0,
-      "height": 2628.0,
-      "x1": null,
-      "y1": null,
-      "x2": null,
-      "y2": null,
-      "points": [
-        [
-          3453.0,
-          -126.0
-        ],
-        [
-          2453.0,
-          2442.0
-        ],
-        [
-          4446.0,
-          2348.0
-        ],
-        [
-          4393.0,
-          -186.0
-        ]
-      ],
-      "confidence": null
-    }
-  ]
+  "boxes": []
 }

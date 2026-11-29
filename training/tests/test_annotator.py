@@ -57,6 +57,55 @@ class TestAnnotatorAPI(unittest.TestCase):
             self.assertEqual(files_map["f1.fits"]["classes"], ["cloud", "satellite_streak"])
             self.assertEqual(files_map["f2.fits"]["classes"], ["airplane", "star_trail"])
             self.assertEqual(files_map["f3.fits"]["classes"], [])
+            self.assertEqual(files_map["f1.fits"]["label_count"], 2)
+            self.assertEqual(files_map["f2.fits"]["label_count"], 2)
+            self.assertEqual(files_map["f3.fits"]["label_count"], 0)
+            self.assertFalse(files_map["f1.fits"]["ai_tagged"])
+            self.assertEqual(files_map["f1.fits"]["ai_count"], 0)
+
+    def test_files_ai_tagged_and_label_count(self):
+        """Tests that /api/files detects AI-tagged images and counts labels accurately."""
+        import json
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmppath = Path(tmpdir)
+            for name in ("manual.fits", "ai_conf.fits", "ai_id.fits", "many.fits"):
+                (tmppath / name).touch()
+
+            (tmppath / "manual.json").write_text(json.dumps({
+                "boxes": [{"id": "b_1", "label": "cloud"}]
+            }))
+            (tmppath / "ai_conf.json").write_text(json.dumps({
+                "boxes": [
+                    {"id": "b_1", "label": "airplane", "confidence": 0.87},
+                    {"id": "b_2", "label": "cloud"},
+                ]
+            }))
+            (tmppath / "ai_id.json").write_text(json.dumps({
+                "boxes": [{"id": "box_ai_12345_0", "label": "star_trail"}]
+            }))
+            (tmppath / "many.json").write_text(json.dumps({
+                "boxes": [{"id": f"box_ai_99_{i}", "label": "star_trail", "confidence": 0.4} for i in range(12)]
+            }))
+
+            res = self.client.get(f"/api/files?dir_path={tmppath}")
+            self.assertEqual(res.status_code, 200)
+            files_map = {item["name"]: item for item in res.json()["files"]}
+
+            self.assertFalse(files_map["manual.fits"]["ai_tagged"])
+            self.assertEqual(files_map["manual.fits"]["ai_count"], 0)
+            self.assertEqual(files_map["manual.fits"]["label_count"], 1)
+
+            self.assertTrue(files_map["ai_conf.fits"]["ai_tagged"])
+            self.assertEqual(files_map["ai_conf.fits"]["ai_count"], 1)
+            self.assertEqual(files_map["ai_conf.fits"]["label_count"], 2)
+
+            self.assertTrue(files_map["ai_id.fits"]["ai_tagged"])
+            self.assertEqual(files_map["ai_id.fits"]["ai_count"], 1)
+            self.assertEqual(files_map["ai_id.fits"]["label_count"], 1)
+
+            self.assertTrue(files_map["many.fits"]["ai_tagged"])
+            self.assertEqual(files_map["many.fits"]["ai_count"], 12)
+            self.assertEqual(files_map["many.fits"]["label_count"], 12)
 
     def test_save_and_load_annotations(self):
         """Tests saving and retrieving both box and streak line annotations."""

@@ -5,20 +5,23 @@
   "global_star_trailing": false,
   "global_cloud": false,
   "is_clean": false,
+  "favorite": false,
   "boxes": [
     {
-      "id": "b_1790848780075",
+      "id": "full_1795980599852",
       "label": "cloud",
       "type": "box",
-      "x": -106.0,
-      "y": -28.0,
-      "width": 982.0,
-      "height": 2258.0,
+      "x": 0.0,
+      "y": 0.0,
+      "width": 3840.0,
+      "height": 2160.0,
       "x1": null,
       "y1": null,
       "x2": null,
       "y2": null,
-      "points": null
+      "points": null,
+      "confidence": null,
+      "thickness": 16.0
     }
   ]
 }

@@ -22,6 +22,38 @@
       "points": null,
       "confidence": null,
       "thickness": 8.0
+    },
+    {
+      "id": "l_1795981138075",
+      "label": "satellite_streak",
+      "type": "line",
+      "x": 3671.0,
+      "y": 236.0,
+      "width": 169.0,
+      "height": 1926.0,
+      "x1": 3840.0,
+      "y1": 236.0,
+      "x2": 3671.0,
+      "y2": 2162.0,
+      "points": null,
+      "confidence": null,
+      "thickness": 8.0
+    },
+    {
+      "id": "l_1795981147243",
+      "label": "satellite_streak",
+      "type": "line",
+      "x": 1168.0,
+      "y": 0.0,
+      "width": 2343.0,
+      "height": 2158.0,
+      "x1": 3511.0,
+      "y1": 0.0,
+      "x2": 1168.0,
+      "y2": 2158.0,
+      "points": null,
+      "confidence": null,
+      "thickness": 8.0
     }
   ]
 }

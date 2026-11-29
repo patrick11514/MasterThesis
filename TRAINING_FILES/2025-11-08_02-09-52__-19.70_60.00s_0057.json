@@ -20,7 +20,8 @@
       "x2": 2293.0,
       "y2": 1959.0,
       "points": null,
-      "confidence": null
+      "confidence": null,
+      "thickness": 8.0
     }
   ]
 }

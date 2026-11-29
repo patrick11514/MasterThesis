@@ -8,72 +8,20 @@
   "favorite": false,
   "boxes": [
     {
-      "id": "poly_1791546959482",
+      "id": "full_1795969360934",
       "label": "cloud",
-      "type": "polygon",
-      "x": 335.0,
-      "y": -80.0,
-      "width": 707.0,
-      "height": 2294.0,
+      "type": "box",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 3840.0,
+      "height": 2160.0,
       "x1": null,
       "y1": null,
       "x2": null,
       "y2": null,
-      "points": [
-        [
-          564.0,
-          38.0
-        ],
-        [
-          335.0,
-          2207.0
-        ],
-        [
-          716.0,
-          2214.0
-        ],
-        [
-          1042.0,
-          -80.0
-        ]
-      ],
-      "confidence": null
-    },
-    {
-      "id": "poly_1791546962518",
-      "label": "cloud",
-      "type": "polygon",
-      "x": 1647.0,
-      "y": -48.0,
-      "width": 495.0,
-      "height": 1680.0,
-      "x1": null,
-      "y1": null,
-      "x2": null,
-      "y2": null,
-      "points": [
-        [
-          1682.0,
-          33.0
-        ],
-        [
-          1768.0,
-          1632.0
-        ],
-        [
-          2142.0,
-          1486.0
-        ],
-        [
-          2059.0,
-          -43.0
-        ],
-        [
-          1647.0,
-          -48.0
-        ]
-      ],
-      "confidence": null
+      "points": null,
+      "confidence": null,
+      "thickness": 16.0
     }
   ]
 }

@@ -11,16 +11,17 @@
       "id": "b_1791549202101",
       "label": "cloud",
       "type": "box",
-      "x": 1479.0,
+      "x": -6.0,
       "y": -27.0,
-      "width": 2366.0,
+      "width": 3851.0,
       "height": 2257.0,
       "x1": null,
       "y1": null,
       "x2": null,
       "y2": null,
       "points": null,
-      "confidence": null
+      "confidence": null,
+      "thickness": 16.0
     }
   ]
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>AstroGrader - FITS Tagging Tool</title>
-  <link rel="stylesheet" href="/static/style.css?v=7">
+  <link rel="stylesheet" href="/static/style.css?v=8">
 </head>
 <body>
   <div id="app">
@@ -26,6 +26,9 @@
             <label class="filter-label" title="Show only favorited / marked frames">
               <input type="checkbox" id="chk-filter-favorites" /> ⭐ Marked
             </label>
+            <label class="filter-label" title="Show only images containing AI-generated labels">
+              <input type="checkbox" id="chk-filter-ai" /> ⚡ AI
+            </label>
           </div>
         </div>
         <div class="file-sort-row">
@@ -35,6 +38,8 @@
             <option value="name_desc">Name (Z → A)</option>
             <option value="time_asc">Last Classified (Oldest first)</option>
             <option value="time_desc">Last Classified (Newest first)</option>
+            <option value="labels_desc">Labels (Most first)</option>
+            <option value="labels_asc">Labels (Fewest first)</option>
           </select>
         </div>
         <div class="file-filter-row">
@@ -42,6 +47,18 @@
           <select id="select-filter-class" title="Filter files containing specific defect class">
             <option value="">All Defects / Any</option>
           </select>
+        </div>
+        <div class="file-filter-row label-count-filter-row">
+          <label for="select-label-count-op">Labels:</label>
+          <select id="select-label-count-op" title="Filter files by number of labels">
+            <option value="">Any count</option>
+            <option value="gt">&gt; more than</option>
+            <option value="gte">&gt;= at least</option>
+            <option value="lt">&lt; fewer than</option>
+            <option value="lte">&lt;= at most</option>
+            <option value="eq">= exactly</option>
+          </select>
+          <input type="number" id="input-label-count-val" min="0" step="1" value="10" title="Label count threshold" disabled />
         </div>
         <ul id="file-list"></ul>
       </div>
@@ -265,6 +282,6 @@
     </div>
   </div>
 
-  <script src="/static/app.js?v=11"></script>
+  <script src="/static/app.js?v=12"></script>
 </body>
 </html>

@@ -1,0 +1,43 @@
+{
+  "file_name": "2026-11-05_01-51-13__-20.00_60.00s_0021.fits",
+  "width": 3840,
+  "height": 2160,
+  "global_star_trailing": false,
+  "global_cloud": false,
+  "is_clean": false,
+  "favorite": false,
+  "boxes": [
+    {
+      "id": "l_1795981828283",
+      "label": "satellite_streak",
+      "type": "line",
+      "x": 1383.0,
+      "y": 105.0,
+      "width": 169.0,
+      "height": 53.0,
+      "x1": 1383.0,
+      "y1": 158.0,
+      "x2": 1552.0,
+      "y2": 105.0,
+      "points": null,
+      "confidence": null,
+      "thickness": 8.0
+    },
+    {
+      "id": "l_1795981829916",
+      "label": "satellite_streak",
+      "type": "line",
+      "x": 1110.0,
+      "y": 302.0,
+      "width": 138.0,
+      "height": 31.0,
+      "x1": 1110.0,
+      "y1": 333.0,
+      "x2": 1248.0,
+      "y2": 302.0,
+      "points": null,
+      "confidence": null,
+      "thickness": 8.0
+    }
+  ]
+}

@@ -107,6 +107,13 @@ def serve_index():
     return FileResponse(STATIC_DIR / "index.html")
 
 
+def _is_ai_box(box: dict) -> bool:
+    if box.get("confidence") is not None:
+        return True
+    bid = str(box.get("id", ""))
+    return bid.startswith(("box_ai_", "airplane_cnn_", "airplane_yolo_"))
+
+
 @app.get("/api/files")
 def list_fits_files(dir_path: str = Query(..., description="Directory containing FITS files")):
     p = Path(dir_path).resolve()
@@ -126,22 +133,41 @@ def list_fits_files(dir_path: str = Query(..., description="Directory containing
         is_favorite = False
         annot_mtime = 0.0
         file_classes = []
+        label_count = 0
+        ai_count = 0
+        is_ai_tagged = False
         if is_annotated:
             try:
                 annot_mtime = float(annot_json.stat().st_mtime)
                 with open(annot_json, "r", encoding="utf-8") as jf:
                     jdata = json.load(jf)
                     is_favorite = bool(jdata.get("favorite", False))
+                    boxes = jdata.get("boxes", [])
+                    w = float(jdata.get("width", 0))
+                    label_count = len(boxes)
                     cls_set = set()
-                    for b in jdata.get("boxes", []):
+                    for b in boxes:
                         lbl = b.get("label")
                         if lbl:
                             cls_set.add(lbl)
+                        if _is_ai_box(b):
+                            ai_count += 1
                     if jdata.get("global_star_trailing"):
                         cls_set.add("star_trail")
+                        if not any(
+                            b.get("label") == "star_trail" and (w <= 0 or float(b.get("width", 0)) >= w * 0.90)
+                            for b in boxes
+                        ):
+                            label_count += 1
                     if jdata.get("global_cloud"):
                         cls_set.add("cloud")
+                        if not any(
+                            b.get("label") == "cloud" and (w <= 0 or float(b.get("width", 0)) >= w * 0.90)
+                            for b in boxes
+                        ):
+                            label_count += 1
                     file_classes = sorted(list(cls_set))
+                    is_ai_tagged = ai_count > 0
             except Exception:
                 pass
 
@@ -153,6 +179,9 @@ def list_fits_files(dir_path: str = Query(..., description="Directory containing
             "annot_mtime": annot_mtime,
             "favorite": is_favorite,
             "classes": file_classes,
+            "label_count": label_count,
+            "ai_count": ai_count,
+            "ai_tagged": is_ai_tagged,
         })
 
     return {"directory": str(p), "files": result}
@@ -350,10 +379,18 @@ def save_annotations(path: str = Query(...), annot: FrameAnnotation = ...):
         saved_classes.append("cloud")
     saved_classes.sort()
 
+    ai_count = sum(
+        1
+        for box in annot.boxes
+        if box.confidence is not None or str(box.id).startswith(("box_ai_", "airplane_cnn_", "airplane_yolo_"))
+    )
     mtime = float(json_path.stat().st_mtime) if json_path.exists() else 0.0
     return {
         "status": "ok",
         "boxes_count": len(annot.boxes),
+        "label_count": len(annot.boxes),
+        "ai_count": ai_count,
+        "ai_tagged": ai_count > 0,
         "is_clean": annot.is_clean,
         "annot_mtime": mtime,
         "classes": saved_classes,

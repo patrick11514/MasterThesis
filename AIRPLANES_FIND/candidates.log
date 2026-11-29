@@ -439,3 +439,6 @@ Model: best_model.pt | Stride: 512 | Prob Single: 0.65 | Multi: 0.35 (min 2 tile
 [2026-11-07 18:00:27] CANDIDATE #112: /mnt/astro/NINA/orion 585/2026-11-05/LIGHT/2026-11-06_01-29-52__-20.00_60.00s_0000.fits (max_prob=0.9836, hit_tiles=1/40)
 [2026-11-07 18:01:02] CANDIDATE #113: /mnt/astro/NINA/orion 678/2026-11-04/LIGHT/2026-11-05_01-29-56__-20.00_60.00s_0000.fits (max_prob=0.8918, hit_tiles=2/40)
 [2026-11-07 18:01:42] CANDIDATE #114: /mnt/astro/NINA/orion 678/2026-11-04/LIGHT/2026-11-05_01-51-13__-20.00_60.00s_0021.fits (max_prob=0.8105, hit_tiles=1/40)
+
+--- Airplane Screening Session Started: 2026-11-29T15:59:17.513892 ---
+Model: mobilenet_v3_best.pt | Stride: 512 | Prob Single: 0.65 | Multi: 0.35 (min 2 tiles)

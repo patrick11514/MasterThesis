@@ -4,24 +4,7 @@
   "height": 2160,
   "global_star_trailing": false,
   "global_cloud": false,
-  "is_clean": false,
+  "is_clean": true,
   "favorite": false,
-  "boxes": [
-    {
-      "id": "b_1792058380121",
-      "label": "cloud",
-      "type": "box",
-      "x": -36.0,
-      "y": -21.0,
-      "width": 1196.0,
-      "height": 2220.0,
-      "x1": null,
-      "y1": null,
-      "x2": null,
-      "y2": null,
-      "points": null,
-      "confidence": null,
-      "thickness": 16.0
-    }
-  ]
+  "boxes": []
 }

@@ -5,65 +5,23 @@
   "global_star_trailing": false,
   "global_cloud": false,
   "is_clean": false,
+  "favorite": false,
   "boxes": [
     {
-      "id": "poly_1790457071095",
+      "id": "full_1795981427322",
       "label": "cloud",
-      "type": "polygon",
-      "x": -658.0,
-      "y": 243.0,
-      "width": 5292.0,
-      "height": 2231.0,
+      "type": "box",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 3840.0,
+      "height": 2160.0,
       "x1": null,
       "y1": null,
       "x2": null,
       "y2": null,
-      "points": [
-        [
-          -4.0,
-          366.0
-        ],
-        [
-          1321.0,
-          520.0
-        ],
-        [
-          1484.0,
-          1307.0
-        ],
-        [
-          2259.0,
-          1623.0
-        ],
-        [
-          2681.0,
-          243.0
-        ],
-        [
-          3697.0,
-          455.0
-        ],
-        [
-          4255.0,
-          507.0
-        ],
-        [
-          4634.0,
-          2427.0
-        ],
-        [
-          3537.0,
-          2336.0
-        ],
-        [
-          1137.0,
-          2474.0
-        ],
-        [
-          -658.0,
-          2411.0
-        ]
-      ]
+      "points": null,
+      "confidence": null,
+      "thickness": 16.0
     }
   ]
 }

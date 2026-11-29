@@ -4,7 +4,24 @@
   "height": 2160,
   "global_star_trailing": false,
   "global_cloud": false,
-  "is_clean": true,
+  "is_clean": false,
   "favorite": false,
-  "boxes": []
+  "boxes": [
+    {
+      "id": "l_1795980959690",
+      "label": "satellite_streak",
+      "type": "line",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 230.0,
+      "height": 296.0,
+      "x1": 230.0,
+      "y1": 0.0,
+      "x2": 0.0,
+      "y2": 296.0,
+      "points": null,
+      "confidence": null,
+      "thickness": 8.0
+    }
+  ]
 }

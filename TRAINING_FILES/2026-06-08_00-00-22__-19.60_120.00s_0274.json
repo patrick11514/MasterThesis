@@ -2,7 +2,7 @@
   "file_name": "2026-06-08_00-00-22__-19.60_120.00s_0274.fits",
   "width": 3840,
   "height": 2160,
-  "global_star_trailing": true,
+  "global_star_trailing": false,
   "global_cloud": false,
   "is_clean": false,
   "favorite": true,
@@ -56,122 +56,24 @@
       "thickness": 16.0
     },
     {
-      "id": "poly_1791550074297",
-      "label": "cloud",
-      "type": "polygon",
-      "x": 3232.0,
-      "y": -132.0,
-      "width": 892.0,
-      "height": 2038.0,
-      "x1": null,
-      "y1": null,
-      "x2": null,
-      "y2": null,
-      "points": [
-        [
-          3232.0,
-          -90.0
-        ],
-        [
-          3288.0,
-          -3.0
-        ],
-        [
-          3396.0,
-          98.0
-        ],
-        [
-          3532.0,
-          196.0
-        ],
-        [
-          3622.0,
-          321.0
-        ],
-        [
-          3640.0,
-          548.0
-        ],
-        [
-          3598.0,
-          819.0
-        ],
-        [
-          3560.0,
-          1147.0
-        ],
-        [
-          3570.0,
-          1516.0
-        ],
-        [
-          3664.0,
-          1693.0
-        ],
-        [
-          3835.0,
-          1906.0
-        ],
-        [
-          4002.0,
-          1902.0
-        ],
-        [
-          4124.0,
-          1268.0
-        ],
-        [
-          4120.0,
-          544.0
-        ],
-        [
-          4075.0,
-          36.0
-        ],
-        [
-          3998.0,
-          -125.0
-        ],
-        [
-          3507.0,
-          -132.0
-        ]
-      ],
-      "confidence": null,
-      "thickness": 16.0
-    },
-    {
-      "id": "poly_1792058709391",
-      "label": "cloud",
-      "type": "polygon",
-      "x": -294.0,
-      "y": -69.0,
-      "width": 830.0,
-      "height": 2591.0,
-      "x1": null,
-      "y1": null,
-      "x2": null,
-      "y2": null,
-      "points": [
-        [
-          -37.0,
-          -69.0
-        ],
-        [
-          536.0,
-          2522.0
-        ],
-        [
-          -294.0,
-          2316.0
-        ]
-      ],
-      "confidence": null,
-      "thickness": 16.0
-    },
-    {
-      "id": "full_1792058712099",
+      "id": "full_1795980699242",
       "label": "star_trail",
+      "type": "box",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 3840.0,
+      "height": 2160.0,
+      "x1": null,
+      "y1": null,
+      "x2": null,
+      "y2": null,
+      "points": null,
+      "confidence": null,
+      "thickness": 16.0
+    },
+    {
+      "id": "full_1795980701295",
+      "label": "cloud",
       "type": "box",
       "x": 0.0,
       "y": 0.0,

@@ -1,0 +1,27 @@
+{
+  "file_name": "2026-11-06_00-00-57__-20.00_60.00s_0003.fits",
+  "width": 3840,
+  "height": 2160,
+  "global_star_trailing": false,
+  "global_cloud": false,
+  "is_clean": false,
+  "favorite": false,
+  "boxes": [
+    {
+      "id": "l_1795982155494",
+      "label": "satellite_streak",
+      "type": "line",
+      "x": 923.0,
+      "y": 178.0,
+      "width": 181.0,
+      "height": 29.0,
+      "x1": 923.0,
+      "y1": 207.0,
+      "x2": 1104.0,
+      "y2": 178.0,
+      "points": null,
+      "confidence": null,
+      "thickness": 26.0
+    }
+  ]
+}

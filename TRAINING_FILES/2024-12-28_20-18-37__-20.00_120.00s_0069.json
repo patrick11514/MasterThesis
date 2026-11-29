@@ -8,34 +8,20 @@
   "favorite": false,
   "boxes": [
     {
-      "id": "b_1791547030359",
+      "id": "full_1795969383422",
       "label": "cloud",
       "type": "box",
-      "x": -18.0,
-      "y": -50.0,
-      "width": 3872.0,
-      "height": 970.0,
+      "x": 0.0,
+      "y": 0.0,
+      "width": 3840.0,
+      "height": 2160.0,
       "x1": null,
       "y1": null,
       "x2": null,
       "y2": null,
       "points": null,
-      "confidence": null
-    },
-    {
-      "id": "b_1791547033594",
-      "label": "cloud",
-      "type": "box",
-      "x": 753.0,
-      "y": 920.0,
-      "width": 3096.0,
-      "height": 1345.0,
-      "x1": null,
-      "y1": null,
-      "x2": null,
-      "y2": null,
-      "points": null,
-      "confidence": null
+      "confidence": null,
+      "thickness": 16.0
     }
   ]
 }

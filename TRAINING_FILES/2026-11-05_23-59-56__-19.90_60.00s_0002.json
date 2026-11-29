@@ -1,0 +1,52 @@
+{
+  "file_name": "2026-11-05_23-59-56__-19.90_60.00s_0002.fits",
+  "width": 3840,
+  "height": 2160,
+  "global_star_trailing": false,
+  "global_cloud": false,
+  "is_clean": false,
+  "favorite": false,
+  "boxes": [
+    {
+      "id": "poly_1795982228625",
+      "label": "star_trail",
+      "type": "polygon",
+      "x": -31.0,
+      "y": -71.0,
+      "width": 2746.0,
+      "height": 2300.0,
+      "x1": null,
+      "y1": null,
+      "x2": null,
+      "y2": null,
+      "points": [
+        [
+          1900.0,
+          -2.0
+        ],
+        [
+          2715.0,
+          2229.0
+        ],
+        [
+          200.0,
+          2211.0
+        ],
+        [
+          -29.0,
+          657.0
+        ],
+        [
+          -31.0,
+          -71.0
+        ],
+        [
+          1904.0,
+          -44.0
+        ]
+      ],
+      "confidence": null,
+      "thickness": 16.0
+    }
+  ]
+}

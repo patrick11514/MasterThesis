@@ -8,36 +8,20 @@
   "favorite": false,
   "boxes": [
     {
-      "id": "poly_1791547234172",
+      "id": "full_1795969403691",
       "label": "cloud",
-      "type": "polygon",
-      "x": -16.0,
-      "y": -25.0,
-      "width": 2539.0,
-      "height": 2246.0,
+      "type": "box",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 3840.0,
+      "height": 2160.0,
       "x1": null,
       "y1": null,
       "x2": null,
       "y2": null,
-      "points": [
-        [
-          2523.0,
-          -25.0
-        ],
-        [
-          1853.0,
-          2221.0
-        ],
-        [
-          -12.0,
-          2214.0
-        ],
-        [
-          -16.0,
-          -20.0
-        ]
-      ],
-      "confidence": null
+      "points": null,
+      "confidence": null,
+      "thickness": 16.0
     }
   ]
 }

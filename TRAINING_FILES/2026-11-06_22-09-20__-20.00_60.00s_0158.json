@@ -1,0 +1,44 @@
+{
+  "file_name": "2026-11-06_22-09-20__-20.00_60.00s_0158.fits",
+  "width": 3840,
+  "height": 2160,
+  "global_star_trailing": false,
+  "global_cloud": false,
+  "is_clean": false,
+  "favorite": false,
+  "boxes": [
+    {
+      "id": "poly_1795982281300",
+      "label": "airplane",
+      "type": "polygon",
+      "x": -98.0,
+      "y": -33.0,
+      "width": 1337.0,
+      "height": 1540.0,
+      "x1": null,
+      "y1": null,
+      "x2": null,
+      "y2": null,
+      "points": [
+        [
+          799.0,
+          -33.0
+        ],
+        [
+          -98.0,
+          1248.0
+        ],
+        [
+          153.0,
+          1507.0
+        ],
+        [
+          1239.0,
+          -31.0
+        ]
+      ],
+      "confidence": null,
+      "thickness": 16.0
+    }
+  ]
+}

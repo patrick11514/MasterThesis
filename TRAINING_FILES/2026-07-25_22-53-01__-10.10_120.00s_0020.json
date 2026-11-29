@@ -4,7 +4,40 @@
   "height": 2160,
   "global_star_trailing": false,
   "global_cloud": false,
-  "is_clean": true,
+  "is_clean": false,
   "favorite": false,
-  "boxes": []
+  "boxes": [
+    {
+      "id": "l_1795981241029",
+      "label": "satellite_streak",
+      "type": "line",
+      "x": 0.0,
+      "y": 1640.0,
+      "width": 209.0,
+      "height": 522.0,
+      "x1": 0.0,
+      "y1": 1640.0,
+      "x2": 209.0,
+      "y2": 2162.0,
+      "points": null,
+      "confidence": null,
+      "thickness": 8.0
+    },
+    {
+      "id": "l_1795981250060",
+      "label": "satellite_streak",
+      "type": "line",
+      "x": 2866.0,
+      "y": 681.0,
+      "width": 975.0,
+      "height": 1481.0,
+      "x1": 3841.0,
+      "y1": 681.0,
+      "x2": 2866.0,
+      "y2": 2162.0,
+      "points": null,
+      "confidence": null,
+      "thickness": 8.0
+    }
+  ]
 }

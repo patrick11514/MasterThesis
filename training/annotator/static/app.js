@@ -44,7 +44,11 @@ const state = {
   isSaving: false,
   isLoading: false,
   loadSequenceId: 0,
+  previewSequenceId: 0,
   activeAbortController: null,
+  previewAbortController: null,
+  stretchDebounceTimer: null,
+  currentPreviewObjectUrl: null,
 
   // AI & Class State
   classes: ["satellite_streak", "airplane", "cloud", "obstruction", "star_trail", "unfocused_star"],
@@ -57,6 +61,9 @@ const state = {
   isFavorite: false,
   filterFavorites: false,
   filterUntagged: false,
+  filterAiTagged: false,
+  filterLabelOp: "",
+  filterLabelCount: 10,
   filterClass: "",
   fileSortMode: "name_asc",
   showGrid: false,
@@ -134,6 +141,22 @@ function init() {
     });
   }
 
+  // Filter AI-tagged toggle
+  const chkFilterAi = document.getElementById("chk-filter-ai");
+  if (chkFilterAi) {
+    chkFilterAi.checked = state.filterAiTagged;
+    chkFilterAi.addEventListener("change", (e) => {
+      state.filterAiTagged = e.target.checked;
+      renderFileList();
+      if (state.filterAiTagged && state.currentFile && !state.currentFile.ai_tagged) {
+        const visible = getVisibleFileIndices();
+        if (visible.length > 0 && !visible.includes(state.currentIndex)) {
+          loadFile(visible[0]);
+        }
+      }
+    });
+  }
+
   // Toggle favorite / mark frame button
   const btnToggleFav = document.getElementById("btn-toggle-favorite");
   if (btnToggleFav) {
@@ -163,6 +186,45 @@ function init() {
           loadFile(visible[0]);
         }
       }
+    });
+  }
+
+  // Label count filter dropdown & threshold input
+  const selLabelOp = document.getElementById("select-label-count-op");
+  const inpLabelVal = document.getElementById("input-label-count-val");
+  if (selLabelOp && inpLabelVal) {
+    selLabelOp.value = state.filterLabelOp;
+    inpLabelVal.value = String(state.filterLabelCount);
+    inpLabelVal.disabled = !state.filterLabelOp;
+
+    const jumpIfCurrentHidden = () => {
+      if (state.filterLabelOp && state.currentFile) {
+        const visible = getVisibleFileIndices();
+        if (visible.length > 0 && !visible.includes(state.currentIndex)) {
+          loadFile(visible[0]);
+        }
+      }
+    };
+
+    selLabelOp.addEventListener("change", (e) => {
+      state.filterLabelOp = e.target.value;
+      inpLabelVal.disabled = !state.filterLabelOp;
+      renderFileList();
+      jumpIfCurrentHidden();
+    });
+
+    inpLabelVal.addEventListener("input", (e) => {
+      const parsed = parseInt(e.target.value, 10);
+      state.filterLabelCount = Number.isNaN(parsed) ? 0 : Math.max(0, parsed);
+      renderFileList();
+    });
+
+    inpLabelVal.addEventListener("change", (e) => {
+      const parsed = parseInt(e.target.value, 10);
+      state.filterLabelCount = Number.isNaN(parsed) ? 0 : Math.max(0, parsed);
+      e.target.value = String(state.filterLabelCount);
+      renderFileList();
+      jumpIfCurrentHidden();
     });
   }
 
@@ -276,7 +338,7 @@ function init() {
       document.querySelectorAll("#stretch-modes .btn-mode").forEach((b) => {
         b.classList.toggle("active", b.dataset.mode === state.stretchMode);
       });
-      if (state.currentFile) loadFilePreview(state.currentFile);
+      refreshCurrentPreview();
     });
   });
 
@@ -285,25 +347,31 @@ function init() {
   sliderBright.addEventListener("input", (e) => {
     state.targetBg = parseFloat(e.target.value);
     document.getElementById("brightness-val").innerText = `${Math.round(state.targetBg * 100)}%`;
+    refreshCurrentPreview(150);
   });
-  sliderBright.addEventListener("change", () => {
-    if (state.currentFile) loadFilePreview(state.currentFile);
+  sliderBright.addEventListener("change", (e) => {
+    state.targetBg = parseFloat(e.target.value);
+    document.getElementById("brightness-val").innerText = `${Math.round(state.targetBg * 100)}%`;
+    refreshCurrentPreview();
   });
 
   const sliderShadows = document.getElementById("slider-shadows");
   sliderShadows.addEventListener("input", (e) => {
     state.shadowsClipping = parseFloat(e.target.value);
     document.getElementById("shadows-val").innerText = state.shadowsClipping.toFixed(1);
+    refreshCurrentPreview(150);
   });
-  sliderShadows.addEventListener("change", () => {
-    if (state.currentFile) loadFilePreview(state.currentFile);
+  sliderShadows.addEventListener("change", (e) => {
+    state.shadowsClipping = parseFloat(e.target.value);
+    document.getElementById("shadows-val").innerText = state.shadowsClipping.toFixed(1);
+    refreshCurrentPreview();
   });
 
   const chkLinked = document.getElementById("chk-linked-rgb");
   chkLinked.checked = state.rgbLinked;
   chkLinked.addEventListener("change", (e) => {
     state.rgbLinked = e.target.checked;
-    if (state.currentFile) loadFilePreview(state.currentFile);
+    refreshCurrentPreview();
   });
 
   // Reset STF
@@ -320,7 +388,7 @@ function init() {
     document.querySelectorAll("#stretch-modes .btn-mode").forEach((b) => {
       b.classList.toggle("active", b.dataset.mode === "stf");
     });
-    if (state.currentFile) loadFilePreview(state.currentFile);
+    refreshCurrentPreview();
   });
 
   // Batch Selection Toolbar
@@ -1271,12 +1339,29 @@ async function loadDirectory() {
   }
 }
 
+function isAiBox(b) {
+  if (!b) return false;
+  if (b.confidence !== undefined && b.confidence !== null) return true;
+  const bid = String(b.id || "");
+  return bid.startsWith("box_ai_") || bid.startsWith("airplane_cnn_") || bid.startsWith("airplane_yolo_");
+}
+
 function getVisibleFileIndices() {
   const indices = [];
   state.files.forEach((f, idx) => {
     if (state.filterUntagged && f.annotated) return;
     if (state.filterFavorites && !f.favorite) return;
+    if (state.filterAiTagged && !f.ai_tagged) return;
     if (state.filterClass && (!f.classes || !f.classes.includes(state.filterClass))) return;
+    if (state.filterLabelOp) {
+      const cnt = Number(f.label_count || 0);
+      const thr = Number(state.filterLabelCount || 0);
+      if (state.filterLabelOp === "gt" && !(cnt > thr)) return;
+      if (state.filterLabelOp === "gte" && !(cnt >= thr)) return;
+      if (state.filterLabelOp === "lt" && !(cnt < thr)) return;
+      if (state.filterLabelOp === "lte" && !(cnt <= thr)) return;
+      if (state.filterLabelOp === "eq" && !(cnt === thr)) return;
+    }
     indices.push(idx);
   });
 
@@ -1287,6 +1372,18 @@ function getVisibleFileIndices() {
 
     if (mode === "name_desc") {
       return fb.name.localeCompare(fa.name);
+    }
+    if (mode === "labels_desc") {
+      const ca = Number(fa.label_count || 0);
+      const cb = Number(fb.label_count || 0);
+      if (ca !== cb) return cb - ca;
+      return fa.name.localeCompare(fb.name);
+    }
+    if (mode === "labels_asc") {
+      const ca = Number(fa.label_count || 0);
+      const cb = Number(fb.label_count || 0);
+      if (ca !== cb) return ca - cb;
+      return fa.name.localeCompare(fb.name);
     }
     if (mode === "time_asc") {
       // Oldest classified first
@@ -1329,7 +1426,12 @@ function renderFileList() {
   const visibleIndices = getVisibleFileIndices();
   const countEl = document.getElementById("file-count");
   if (countEl) {
-    const isFiltered = state.filterUntagged || state.filterFavorites || Boolean(state.filterClass);
+    const isFiltered =
+      state.filterUntagged ||
+      state.filterFavorites ||
+      state.filterAiTagged ||
+      Boolean(state.filterClass) ||
+      Boolean(state.filterLabelOp);
     countEl.innerText = isFiltered ? `${visibleIndices.length} / ${state.files.length}` : `${state.files.length}`;
   }
 
@@ -1356,6 +1458,22 @@ function renderFileList() {
         clsBadges.appendChild(dot);
       });
       badges.appendChild(clsBadges);
+    }
+
+    if (f.label_count > 0) {
+      const cntBadge = document.createElement("span");
+      cntBadge.className = "badge-count";
+      cntBadge.title = `${f.label_count} label(s)`;
+      cntBadge.innerText = String(f.label_count);
+      badges.appendChild(cntBadge);
+    }
+
+    if (f.ai_tagged) {
+      const aiBadge = document.createElement("span");
+      aiBadge.className = "badge-ai";
+      aiBadge.title = `${f.ai_count || 1} AI-generated label(s)`;
+      aiBadge.innerText = "⚡";
+      badges.appendChild(aiBadge);
     }
 
     if (f.favorite) {
@@ -1425,15 +1543,25 @@ async function loadFile(index) {
   }
 
   // 2. Abort any previous in-flight requests (both preview and annotations)
+  if (state.stretchDebounceTimer) {
+    clearTimeout(state.stretchDebounceTimer);
+    state.stretchDebounceTimer = null;
+  }
+  if (state.previewAbortController) {
+    state.previewAbortController.abort();
+    state.previewAbortController = null;
+  }
   if (state.activeAbortController) {
     state.activeAbortController.abort();
   }
   state.activeAbortController = new AbortController();
   const signal = state.activeAbortController.signal;
 
-  // 3. Increment load sequence ID to guarantee out-of-order network responses are rejected
+  // 3. Increment load sequence IDs to guarantee out-of-order network responses are rejected
   state.loadSequenceId = (state.loadSequenceId || 0) + 1;
+  state.previewSequenceId = (state.previewSequenceId || 0) + 1;
   const seq = state.loadSequenceId;
+  const previewSeq = state.previewSequenceId;
 
   // 4. Update file pointers & immediately clear old annotations
   state.currentIndex = index;
@@ -1473,7 +1601,7 @@ async function loadFile(index) {
     const targetFile = state.currentFile;
     // 5. Load preview and annotations concurrently for maximum speed
     await Promise.all([
-      loadFilePreview(targetFile, seq, signal),
+      loadFilePreview(targetFile, seq, signal, previewSeq),
       loadAnnotations(targetFile, seq, signal),
     ]);
 
@@ -1487,6 +1615,7 @@ async function loadFile(index) {
       setStatus(`Loaded ${targetFile.name}`);
       render();
       renderAnnotationCards(); // Render loaded cards in sidebar
+      renderFileList(); // Refresh list badges if annotations updated metadata
     }
   } catch (err) {
     if (err.name === "AbortError" || seq !== state.loadSequenceId) {
@@ -1497,26 +1626,74 @@ async function loadFile(index) {
   }
 }
 
-async function loadFilePreview(file, seq, signal) {
+function refreshCurrentPreview(debounceMs = 0) {
+  if (!state.currentFile) return;
+
+  if (state.stretchDebounceTimer) {
+    clearTimeout(state.stretchDebounceTimer);
+    state.stretchDebounceTimer = null;
+  }
+
+  if (debounceMs > 0) {
+    state.stretchDebounceTimer = setTimeout(() => {
+      state.stretchDebounceTimer = null;
+      refreshCurrentPreview(0);
+    }, debounceMs);
+    return;
+  }
+
+  if (state.previewAbortController) {
+    state.previewAbortController.abort();
+  }
+  const controller = new AbortController();
+  state.previewAbortController = controller;
+
+  const targetFile = state.currentFile;
+  const fileSeq = state.loadSequenceId;
+  state.previewSequenceId = (state.previewSequenceId || 0) + 1;
+  const pSeq = state.previewSequenceId;
+
+  loadFilePreview(targetFile, fileSeq, controller.signal, pSeq)
+    .then((updated) => {
+      if (updated && fileSeq === state.loadSequenceId && pSeq === state.previewSequenceId) {
+        render();
+      }
+    })
+    .catch((err) => {
+      if (err.name !== "AbortError") {
+        setStatus(`Error updating stretch preview: ${err.message}`);
+      }
+    });
+}
+
+async function loadFilePreview(file, seq = state.loadSequenceId, signal = undefined, previewSeq = state.previewSequenceId) {
   try {
     const url = `/api/preview?path=${encodeURIComponent(file.path)}&shadows=${state.shadowsClipping}&target_bg=${state.targetBg}&mode=${state.stretchMode}&linked=${state.rgbLinked}`;
     const res = await fetch(url, { signal });
     if (!res.ok) throw new Error("Failed to load preview");
 
-    if (seq !== state.loadSequenceId) return;
+    if (seq !== state.loadSequenceId || previewSeq !== state.previewSequenceId) return false;
 
     const hOrigW = parseInt(res.headers.get("X-Original-Width") || "0", 10);
     const hOrigH = parseInt(res.headers.get("X-Original-Height") || "0", 10);
     const hScale = parseFloat(res.headers.get("X-Preview-Scale") || "0");
 
     const blob = await res.blob();
-    if (seq !== state.loadSequenceId) return;
+    if (seq !== state.loadSequenceId || previewSeq !== state.previewSequenceId) return false;
 
-    await new Promise((resolve, reject) => {
-      if (seq !== state.loadSequenceId) return resolve();
+    return await new Promise((resolve, reject) => {
+      if (seq !== state.loadSequenceId || previewSeq !== state.previewSequenceId) return resolve(false);
+      const objectUrl = URL.createObjectURL(blob);
       const img = new Image();
       img.onload = () => {
-        if (seq !== state.loadSequenceId) return resolve();
+        if (seq !== state.loadSequenceId || previewSeq !== state.previewSequenceId) {
+          URL.revokeObjectURL(objectUrl);
+          return resolve(false);
+        }
+        if (state.currentPreviewObjectUrl) {
+          URL.revokeObjectURL(state.currentPreviewObjectUrl);
+        }
+        state.currentPreviewObjectUrl = objectUrl;
         state.image = img;
         state.imageLoaded = true;
 
@@ -1533,13 +1710,17 @@ async function loadFilePreview(file, seq, signal) {
         }
 
         document.getElementById("image-dimensions").innerText = `(${state.origWidth} x ${state.origHeight})`;
-        resolve();
+        resolve(true);
       };
-      img.onerror = () => reject(new Error("Image decoding failed"));
-      img.src = URL.createObjectURL(blob);
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error("Image decoding failed"));
+      };
+      img.src = objectUrl;
     });
   } catch (err) {
     if (err.name !== "AbortError") throw err;
+    return false;
   }
 }
 
@@ -1570,6 +1751,9 @@ async function loadAnnotations(file, seq, signal) {
     if (state.globalStarTrailing && !loadedClasses.includes("star_trail")) loadedClasses.push("star_trail");
     if (state.globalCloud && !loadedClasses.includes("cloud")) loadedClasses.push("cloud");
     file.classes = loadedClasses.sort();
+    file.label_count = (state.boxes || []).length;
+    file.ai_count = (state.boxes || []).filter(isAiBox).length;
+    file.ai_tagged = file.ai_count > 0;
 
     updateCleanStatus();
   } catch (err) {
@@ -1619,6 +1803,10 @@ async function saveAnnotations(explicitFile = null) {
     if (payload.global_star_trailing && !savedClasses.includes("star_trail")) savedClasses.push("star_trail");
     if (payload.global_cloud && !savedClasses.includes("cloud")) savedClasses.push("cloud");
     fileToSave.classes = resData.classes || savedClasses.sort();
+    fileToSave.label_count = resData.label_count !== undefined ? resData.label_count : payload.boxes.length;
+    const savedAiCount = payload.boxes.filter(isAiBox).length;
+    fileToSave.ai_count = resData.ai_count !== undefined ? resData.ai_count : savedAiCount;
+    fileToSave.ai_tagged = resData.ai_tagged !== undefined ? resData.ai_tagged : savedAiCount > 0;
 
     renderFileList();
 
@@ -1667,6 +1855,9 @@ async function clearAnnotations() {
     fileToClear.annotated = false;
     fileToClear.annot_mtime = 0;
     fileToClear.classes = [];
+    fileToClear.label_count = 0;
+    fileToClear.ai_count = 0;
+    fileToClear.ai_tagged = false;
     renderFileList();
     render();
     renderAnnotationCards();

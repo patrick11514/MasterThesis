@@ -22,6 +22,22 @@
       "points": null,
       "confidence": null,
       "thickness": 8.0
+    },
+    {
+      "id": "l_1795981054194",
+      "label": "satellite_streak",
+      "type": "line",
+      "x": 2428.0,
+      "y": 1.0,
+      "width": 413.0,
+      "height": 2157.0,
+      "x1": 2841.0,
+      "y1": 1.0,
+      "x2": 2428.0,
+      "y2": 2158.0,
+      "points": null,
+      "confidence": null,
+      "thickness": 8.0
     }
   ]
 }
