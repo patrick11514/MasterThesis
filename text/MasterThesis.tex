@@ -1,0 +1,123 @@
+% Nejprve predame volby pro xcolor pred nactenim tridy diploma
+\PassOptionsToPackage{svgnames}{xcolor}
+% Trida dokumentu pro diplomovou praci v cestine (VSB-TUO FEI)
+\documentclass[czech,master]{diploma}
+
+% Formatovani zdrojoveho kodu (prevzato z bakalarske prace; minted/fvextra pred csquotes)
+\usepackage{minted}
+\setminted{
+    frame=lines,
+    fontsize=\footnotesize,
+    escapeinside=||
+}
+% https://tex.stackexchange.com/a/343506
+\AtBeginEnvironment{minted}{\dontdofcolorbox}
+\def\dontdofcolorbox{\renewcommand\fcolorbox[4][]{##4}}
+
+% Dalsi doplnujici baliky maker
+\usepackage[autostyle=true,czech=quotes]{csquotes} % korektni sazba uvozovek, podpora pro balik biblatex
+\usepackage[backend=biber, style=iso-numeric, alldates=iso]{biblatex} % bibliografie dle CSN ISO 690
+\usepackage{dcolumn} % sloupce tabulky s ciselnymi hodnotami
+\usepackage{subfig} % makra pro "podobrazky" a "podtabulky"
+\usepackage{amsmath,amsfonts,amssymb} % matematicka sazba
+\usepackage{newunicodechar}
+\newunicodechar{−}{-}
+
+% Grafy a diagramy (vektorove grafy iteraci modelu)
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{multirow}
+
+% Cislovani vypisu zdrojovych kodu podle kapitol
+\usepackage{chngcntr}
+\counterwithin{listing}{chapter}
+
+% Seznam zkratek (trideno skriptem sortAcronyms.ts)
+\input{acronyms}
+
+% Adresarova struktura projektu (nacte se automaticky, pokud je balik dirtree nainstalovan)
+\IfFileExists{dirtree.sty}{\usepackage{dirtree}}{}
+
+\pdfinclusioncopyfonts=1
+
+% =========================================================================
+% METADATA DIPLOMOVE PRACE (dle oficialniho zadani)
+% =========================================================================
+\ThesisAuthor{Bc. Patrik Mintěl}
+
+\ThesisSupervisor{Ing. Jan Gaura, Ph.D.}
+
+\CzechThesisTitle{Analýza astronomických snímků}
+
+\EnglishThesisTitle{Astronomical Image Analysis}
+
+\SubmissionYear{2027}
+
+\ThesisAssignmentFileName{ThesisSpecification_MIN0150_vsboee2604776B.pdf}
+
+% TODO: Doplnit podekovani (nebo makro zakomentovat)
+\Acknowledgement{TODO: Poděkování.}
+
+% TODO: Doplnit cesky abstrakt a klicova slova
+\CzechAbstract{TODO: Český abstrakt diplomové práce.}
+
+\CzechKeywords{astronomické snímky; FITS; konvoluční neuronové sítě; CNN; více-příznaková klasifikace; detekce vad; ONNX; Tauri; Rust; SvelteKit}
+
+% TODO: Doplnit anglicky abstrakt a klicova slova
+\EnglishAbstract{TODO: English abstract of the master's thesis.}
+
+\EnglishKeywords{astronomical images; FITS; convolutional neural networks; CNN; multi-label classification; defect detection; ONNX; Tauri; Rust; SvelteKit}
+
+\addbibresource{sources.bib}
+
+% Novy druh tabulkoveho sloupce, ve kterem jsou cisla zarovnana podle desetinne carky
+\newcolumntype{d}[1]{D{,}{,}{#1}}
+
+% =========================================================================
+% ZACATEK DOKUMENTU
+% =========================================================================
+\begin{document}
+
+% Titulni strany, zadani, abstrakty, podekovani, obsah a seznam zkratek
+\MakeTitlePages
+
+% Seznam obrazku
+\listoffigures
+\clearpage
+
+% Seznam tabulek
+\listoftables
+\clearpage
+
+% Seznam zdrojovych kodu (pouziva se s prostredim listing + minted)
+\renewcommand\listingscaption{Zdrojový kód}
+\renewcommand\listoflistingscaption{Seznam zdrojových kódů}
+% TODO: Odkomentovat az budou v textu vlozeny vypisy zdrojovych kodu (prostredi listing)
+%\listoflistings
+%\clearpage
+
+% =========================================================================
+% HLAVNI KAPITOLY PRACE
+% =========================================================================
+\input{Chapters/01_introduction.tex}
+\input{Chapters/02_formats_and_metadata.tex}
+\input{Chapters/03_statistical_analysis.tex}
+\input{Chapters/04_deep_learning_theory.tex}
+\input{Chapters/05_dataset_and_preprocessing.tex}
+\input{Chapters/06_model_training.tex}
+\input{Chapters/07_application_implementation.tex}
+\input{Chapters/08_evaluation.tex}
+\input{Chapters/09_conclusion.tex}
+
+% Seznam literatury
+\printbibliography[title={Literatura}, heading=bibintoc]
+
+% =========================================================================
+% PRILOHY
+% =========================================================================
+\appendix
+\input{Chapters/Appendix_IterationsData.tex}
+\input{Chapters/Appendix_ProjectStructure.tex}
+\input{Chapters/Appendix_Build.tex}
+
+\end{document}

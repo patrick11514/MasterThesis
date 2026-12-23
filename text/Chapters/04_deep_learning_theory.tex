@@ -1,0 +1,42 @@
+\chapter{Teoretické základy hlubokého učení a konvolučních neuronových sítí}
+\label{ch:deep_learning_theory}
+
+% TODO: Bod 1 zadani -- Nastudovat teoreticke zaklady a architektury CNN, principy automaticke extrakce obrazovych priznaku a metody vice-priznakove (multi-label) klasifikace.
+% Doporucena literatura: \cite{goodfellow2016deep, chollet2021deep, ivezic2020statistics, szeliski2022computer}
+
+\section{Principy konvolučních neuronových sítí (CNN)}
+\label{sec:cnn_principles}
+
+\subsection{Konvoluční vrstvy, pooling a aktivační funkce}
+% TODO: Matematicka definice 2D konvoluce, jadro (kernel), stride, padding, max/avg pooling, ReLU / GELU / SiLU.
+
+\subsection{Automatická extrakce obrazových příznaků (Feature Extraction)}
+% TODO: Hierarchicka reprezentace priznaku (hrany, textury, tvary, semanticke defekty v astronomickych snimcich).
+
+\subsection{Přenos učení (Transfer Learning) a regularizace}
+% TODO: Predtrenovani na ImageNet, zmrazeni vrstev, Dropout, Batch/Group Normalization, Weight Decay, Early Stopping.
+
+\section{Architektury neuronových sítí pro počítačové vidění}
+\label{sec:cv_architectures}
+
+\subsection{Reziduální sítě (ResNet)}
+% TODO: Skip connections, problem mizeni gradientu, ResNet-18.
+
+\subsection{Efektivní a lehké architektury (MobileNetV3, EfficientNet)}
+% TODO: Depthwise separable convolutions, Inverted Residual Blocks, Squeeze-and-Excitation (SE), compound scaling.
+
+\subsection{Architektury pro instanční segmentaci (YOLO-seg)}
+% TODO: Jednopruchodova detekce objektu a predikce polygonovych masek pro lokalizaci vad.
+
+\section{Více-příznaková (Multi-Label) klasifikace}
+\label{sec:multilabel}
+
+\subsection{Binární křížová entropie (BCE) a nezávislé sigmoid výstupy}
+% TODO: Rozdil mezi multi-class (Softmax) a multi-label (Sigmoid + BCEWithLogitsLoss), vyvazovani trid (pos_weight), cista obloha jako prazdna mnozina stitku.
+
+\subsection{Hodnotící metriky a kalibrace prahových hodnot}
+% TODO: Precision, Recall, F1-score, Macro F1, Exact Match Ratio, Clean Sky Accuracy, IoU, Box/Mask mAP50, optimalizace prahu per-class.
+
+\section{Lokální dotrénování a adaptace modelů (Fine-Tuning a Biasing)}
+\label{sec:finetuning_theory}
+% TODO: Principy lokalni adaptace modelu bez katastrofickeho zapominani / degradace globalnich vah (zamrznuty feature extractor, adaptace klasifikacni hlavy, kalibrace biasu / prahu, LoRA / residual adapters).

@@ -1,0 +1,38 @@
+% Graf vyvoje metrik YOLO-seg instancni segmentace napric iteracemi v1 az v4
+% Zdroj dat: ../training/iterations/*/iteration.json
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.94\textwidth,
+            height=6.8cm,
+            ylabel={Hodnota metriky},
+            symbolic x coords={v1, v2, v1\_ver2, v2\_ver2, v3, v4},
+            xtick=data,
+            ymin=0.25,
+            ymax=0.85,
+            ytick={0.3, 0.4, 0.5, 0.6, 0.7, 0.8},
+            ymajorgrids=true,
+            grid style=dashed,
+            legend style={at={(0.02,0.97)}, anchor=north west, font=\footnotesize, legend columns=2},
+            every axis plot/.append style={thick, mark size=2.3pt},
+        ]
+            \addplot[color=RoyalBlue, mark=*] coordinates {
+                (v1, 0.4445) (v2, 0.4355) (v1\_ver2, 0.4664) (v2\_ver2, 0.5277) (v3, 0.5130) (v4, 0.7812)
+            };
+            \addplot[color=Crimson, mark=square*] coordinates {
+                (v1, 0.3454) (v2, 0.3356) (v1\_ver2, 0.3250) (v2\_ver2, 0.3739) (v3, 0.4003) (v4, 0.7045)
+            };
+            \addplot[color=ForestGreen, dashed, mark=triangle*] coordinates {
+                (v1, 0.4602) (v2, 0.4276) (v1\_ver2, 0.4262) (v2\_ver2, 0.4882) (v3, 0.5099) (v4, 0.7515)
+            };
+            \addplot[color=DarkOrange, dashed, mark=diamond*] coordinates {
+                (v1, 0.3683) (v2, 0.3892) (v1\_ver2, 0.5825) (v2\_ver2, 0.5193) (v3, 0.5289) (v4, 0.6778)
+            };
+            \legend{Box mAP50, Mask mAP50, Mask Precision, Mask Recall}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Vývoj kvality detekce a instanční segmentace modelu YOLO-seg napříč iteracemi \texttt{v1} až \texttt{v4}.}
+    \label{fig:yolo_progression}
+\end{figure}

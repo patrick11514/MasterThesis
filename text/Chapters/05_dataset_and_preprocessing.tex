@@ -1,0 +1,35 @@
+\chapter{Tvorba datové sady a předzpracování dat}
+\label{ch:dataset}
+
+% TODO: Bod 2 zadani -- Sestavit a oanotovat reprezentativni trenovaci datovou sadu (vlastni snimky + verejne open-source archivy/prehlidky) a navrhnout metody predzpracovani a normalizace surovych dat (zejmena eliminaci vlivu Bayerovy mrizky).
+
+\section{Zdroje astronomických snímků a definice tříd vad}
+\label{sec:data_sources}
+% TODO: Popsat kombinaci vlastnich snimku (ruzne opticke sestavy: RedCat + ASI678, Guidescope + ASI585, FlexTube + ASI585, atd.) a verejnych open-source astronomickych archivu.
+% Definovane tridy vad (6 trid): satellite_streak, airplane, cloud, obstruction, star_trail, unfocused_star (+ cista obloha).
+
+\section{Anotační nástroj a poloautomatické značkování}
+\label{sec:annotator}
+% TODO: Popsat vlastni webovy anotator (FastAPI + HTML5 Canvas, nastroje Box, Polygon, Streak Line, Full Frame, Preview Cut, AI Auto-Labeling pomoci YOLO-seg, dataset_analyzer.py).
+
+\section{Předzpracování a normalizace surových FITS dat}
+\label{sec:preprocessing}
+
+\subsection{Eliminace vlivu Bayerovy mřížky a jednotný tříkanálový f32 formát}
+% TODO: Sjednoceni OSC (RGGB/BGGR/GBRG/GRBG -> debayering) a mono snimku (replikace R=G=B) do jednotneho 3-kanaloveho float32 tenzoru bez ztraty 8-bitovou kvantizaci.
+
+\subsection{Normalizace dynamického rozsahu (Asinh a AutoSTF)}
+% TODO: Porovnani Asinh stretch a spojiteho AutoSTF nad float32 daty.
+
+\subsection{Augmentace, simulace binningu, monochromatických dat a syntetických vad}
+% TODO: Simulace stupnu sedi (grayscale), dynamickeho binningu, vinetace, multi-sat negativu a syntetickych vad (synthetic_defects.py).
+
+\section{Dlaždicování (Tiling) a rozdělení datové sady}
+\label{sec:tiling_split}
+% TODO: Rozdeleni snimku na 512x512 dlazdice s prekryvem (stride 460), deleni Train/Val (80/20) na urovni celych pozorovacich snimku (prevence data leakage).
+
+\section{Vývoj a složení datové sady napříč iteracemi}
+\label{sec:dataset_evolution}
+% TODO: Komentar k rustu datove sady a vyvazovani trid mezi iteracemi v1 az v4.
+
+\input{Figures/charts/chart_dataset_evolution.tex}

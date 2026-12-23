@@ -1,0 +1,108 @@
+% Grafy a tabulka vyvoje datove sady napric iteracemi v1 az v4
+% Zdroj dat: ../training/iterations/*/iteration.json
+
+\begin{table}[htbp]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \caption{Přehled trénovacích iterací a vývoje velikosti datové sady (počet dlaždic $512 \times 512$ px).}
+    \label{tab:dataset_iterations}
+    \begin{tabular}{llrrrrl}
+        \toprule
+        \textbf{Iterace} & \textbf{Datum} & \textbf{Celkem} & \textbf{Train / Val} & \textbf{Čisté} & \textbf{S vadou} & \textbf{Hlavní změny oproti předchozí} \\
+        \midrule
+        \texttt{v1} & 2026-10-17 & 29\,430 & 23\,535 / 5\,895 & 17\,775 & 11\,655 & Výchozí datová sada (baseline) \\
+        \texttt{v2} & 2026-10-20 & 29\,430 & 23\,535 / 5\,895 & 17\,787 & 11\,643 & Úprava anotací třídy \texttt{airplane} \\
+        \texttt{v1\_ver2} & 2026-10-27 & 38\,739 & 30\,912 / 7\,827 & 23\,871 & 14\,868 & Rozšíření a pročištění datové sady \\
+        \texttt{v2\_ver2} & 2026-10-29 & 43\,907 & 35\,536 / 8\,371 & 26\,817 & 17\,090 & Simulace mono a binningu, více letadel \\
+        \texttt{v3} & 2026-11-10 & 49\,303 & 39\,713 / 9\,590 & 29\,438 & 19\,865 & Více letadel, vinětace, multi-sat, prahy \\
+        \texttt{v4} & 2026-12-11 & 59\,408 & 48\,324 / 11\,084 & 33\,301 & 26\,107 & Nové sestavy (RedCat, Guide, FlexTube) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar stacked,
+            width=0.92\textwidth,
+            height=6.8cm,
+            bar width=22pt,
+            ylabel={Počet dlaždic ($512 \times 512$ px)},
+            symbolic x coords={v1, v2, v1\_ver2, v2\_ver2, v3, v4},
+            xtick=data,
+            ymin=0,
+            ymax=68000,
+            scaled y ticks=false,
+            yticklabel style={/pgf/number format/fixed, /pgf/number format/1000 sep={\,}},
+            ymajorgrids=true,
+            grid style=dashed,
+            legend style={at={(0.02,0.96)}, anchor=north west, font=\small},
+            nodes near coords align={vertical},
+        ]
+            \addplot+[fill=SteelBlue, draw=SteelBlue!70!black] coordinates {
+                (v1, 17775)
+                (v2, 17787)
+                (v1\_ver2, 23871)
+                (v2\_ver2, 26817)
+                (v3, 29438)
+                (v4, 33301)
+            };
+            \addplot+[fill=DarkOrange, draw=DarkOrange!70!black] coordinates {
+                (v1, 11655)
+                (v2, 11643)
+                (v1\_ver2, 14868)
+                (v2\_ver2, 17090)
+                (v3, 19865)
+                (v4, 26107)
+            };
+            \legend{Čisté dlaždice (Clean Sky), Dlaždice s vadou (Defect)}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Vývoj celkového počtu dlaždic v datové sadě napříč iteracemi \texttt{v1} až \texttt{v4} (rozdělení na čistou oblohu a dlaždice s vadou).}
+    \label{fig:dataset_growth}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.92\textwidth,
+            height=7.2cm,
+            ylabel={Počet výskytů třídy (dlaždice)},
+            symbolic x coords={v1, v2, v1\_ver2, v2\_ver2, v3, v4},
+            xtick=data,
+            ymin=0,
+            ymax=11000,
+            scaled y ticks=false,
+            yticklabel style={/pgf/number format/fixed, /pgf/number format/1000 sep={\,}},
+            ymajorgrids=true,
+            grid style=dashed,
+            legend style={at={(0.02,0.97)}, anchor=north west, font=\footnotesize, legend columns=2},
+            every axis plot/.append style={thick, mark size=2.2pt},
+        ]
+            \addplot[color=RoyalBlue, mark=*] coordinates {
+                (v1, 1890) (v2, 1900) (v1\_ver2, 2966) (v2\_ver2, 3426) (v3, 3888) (v4, 4425)
+            };
+            \addplot[color=Crimson, mark=square*] coordinates {
+                (v1, 850) (v2, 821) (v1\_ver2, 1076) (v2\_ver2, 1286) (v3, 1701) (v4, 1987)
+            };
+            \addplot[color=ForestGreen, mark=triangle*] coordinates {
+                (v1, 4394) (v2, 4394) (v1\_ver2, 5114) (v2\_ver2, 5496) (v3, 5440) (v4, 5571)
+            };
+            \addplot[color=DarkOrange, mark=diamond*] coordinates {
+                (v1, 1505) (v2, 1501) (v1\_ver2, 1945) (v2\_ver2, 2133) (v3, 2037) (v4, 2375)
+            };
+            \addplot[color=DarkViolet, mark=pentagon*] coordinates {
+                (v1, 1559) (v2, 1539) (v1\_ver2, 2254) (v2\_ver2, 3114) (v3, 5064) (v4, 9917)
+            };
+            \addplot[color=Teal, mark=x, mark size=3pt] coordinates {
+                (v1, 1975) (v2, 2006) (v1\_ver2, 2102) (v2\_ver2, 2341) (v3, 2384) (v4, 2555)
+            };
+            \legend{\texttt{satellite\_streak}, \texttt{airplane}, \texttt{cloud}, \texttt{obstruction}, \texttt{star\_trail}, \texttt{unfocused\_star}}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Vývoj počtu označených dlaždic pro jednotlivé třídy vad napříč trénovacími iteracemi \texttt{v1} až \texttt{v4}.}
+    \label{fig:dataset_class_distribution}
+\end{figure}

@@ -1,0 +1,53 @@
+\chapter{Návrh, trénování a iterativní vývoj AI modelů}
+\label{ch:model_training}
+
+% TODO: Bod 3 zadani -- Navrhnout, natrenovat a overit model konvolucni neuronove site pro spolehlivou detekci definovanych vad snimku (mraky, stopy satelitu/letadel, protazene hvezdy, defokus) a vyhodnotit jeho klasifikacni metriky.
+
+\section{Navržené a porovnávané architektury}
+\label{sec:model_architectures}
+
+\subsection{Vlastní CNN architektura (AstroNet)}
+% TODO: Popsat architekturu AstroNet trenovanou od nuly na f32 astronomickych dlazdicich (pocet parametru, velikost ~11.25 MB, rezidualni bloky).
+
+\subsection{Předtrénované architektury (ResNet-18, MobileNetV3, EfficientNet-B0)}
+% TODO: Popsat transfer learning ze standardnich ImageNet vah (velikosti modelu: MobileNetV3 4.85 MB, EfficientNet-B0 18.15 MB, ResNet-18 43.77 MB), upravu klasifikacni hlavy pro 6 multi-label vystupu.
+
+\subsection{Instanční segmentace vad (YOLO-seg)}
+% TODO: Popsat vyuziti YOLO-seg pro lokalizaci presnych polygonovych masek vad (vyuzito zaroven pro poloautomaticke anotovani v anotatoru a diagnostiku).
+
+\section{Trénovací pipeline, augmentace a hyperparametry}
+\label{sec:training_pipeline}
+% TODO: Popsat ztratovou funkci BCEWithLogitsLoss, optimalizator, planovac ucici rychlosti, Early Stopping, trenovaci hardware (GPU/ROCm/CUDA) a spravu iteraci (iter_manager.py, master_train.py).
+
+\section{Iterativní vývoj a porovnání modelů (\texttt{v1} až \texttt{v4})}
+\label{sec:iterations_comparison}
+% TODO: Detailni slovni rozbor pricin zlepseni v jednotlivych iteracich (vyreseni nulove detekce letadel v v1_ver2, vliv simulace binningu a grayscale v v2_ver2, kalibrace prahu v v3, rozsireni o dalsi opticke sestavy v v4).
+
+\begin{table}[htbp]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{4.5pt}
+    \caption{Souhrnné porovnání hlavních metrik modelů napříč trénovacími iteracemi \texttt{v1} až \texttt{v4}. V závorce u iterací \texttt{v3} a \texttt{v4} je uvedeno kalibrované Macro F1 po optimalizaci prahů.}
+    \label{tab:models_evolution_summary}
+    \begin{tabular}{lcccccc}
+        \toprule
+        \textbf{Iterace} & \textbf{YOLO Box} & \textbf{YOLO Mask} & \textbf{AstroNet} & \textbf{ResNet-18} & \textbf{MobileNetV3} & \textbf{EfficientNet-B0} \\
+         & \textbf{mAP50} & \textbf{mAP50} & \textbf{Macro F1} & \textbf{Macro F1} & \textbf{Macro F1} & \textbf{Macro F1} \\
+        \midrule
+        \texttt{v1} & 0,4445 & 0,3454 & 0,4099 & 0,4611 & 0,4873 & 0,4766 \\
+        \texttt{v2} & 0,4355 & 0,3356 & 0,4075 & 0,4562 & 0,4755 & 0,4573 \\
+        \texttt{v1\_ver2} & 0,4664 & 0,3250 & 0,3276 & 0,6415 & 0,7412 & 0,7244 \\
+        \texttt{v2\_ver2} & 0,5277 & 0,3739 & 0,7405 & 0,7864 & 0,8320 & 0,8343 \\
+        \texttt{v3} & 0,5130 & 0,4003 & 0,7319 (0,7609) & 0,7549 (0,7741) & 0,7912 (0,8222) & 0,7578 (0,7782) \\
+        \texttt{v4} & \textbf{0,7812} & \textbf{0,7045} & \textbf{0,7822 (0,8091)} & \textbf{0,7669 (0,8066)} & \textbf{0,8217 (0,8524)} & \textbf{0,8283 (0,8584)} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\input{Figures/charts/chart_cnn_progression.tex}
+\input{Figures/charts/chart_yolo_progression.tex}
+\input{Figures/charts/chart_per_class_f1.tex}
+
+\section{Kalibrace prahových hodnot a export do formátu ONNX}
+\label{sec:threshold_calibration_onnx}
+% TODO: Popsat per-class optimalizaci prahu pro maximalizaci F1, export PyTorch -> ONNX (export_onnx.py), overeni numericke shody a porovnani rychlosti inference.

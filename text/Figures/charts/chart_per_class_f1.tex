@@ -1,0 +1,122 @@
+% Srovnani F1 skore po jednotlivych tridach vad (v1 vs v1_ver2 vs v2_ver2 vs v4)
+% Zdroj dat: ../training/iterations/*/iteration.json
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar,
+            width=0.96\textwidth,
+            height=7.5cm,
+            bar width=7.5pt,
+            ylabel={F1 skóre (prahování $0{,}5$)},
+            symbolic x coords={satellite, airplane, cloud, obstruction, star\_trail, unfocused},
+            xticklabels={Satelit, Letadlo, Oblačnost, Překážka, Protažení, Defokus},
+            xtick=data,
+            x tick label style={font=\small},
+            ymin=0,
+            ymax=1.05,
+            ytick={0.0, 0.2, 0.4, 0.6, 0.8, 1.0},
+            ymajorgrids=true,
+            grid style=dashed,
+            legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\footnotesize},
+            enlarge x limits=0.12,
+        ]
+            \addplot+[fill=LightSteelBlue, draw=SteelBlue!70!black] coordinates {
+                (satellite, 0.5055)
+                (airplane, 0.0000)
+                (cloud, 0.7814)
+                (obstruction, 0.6375)
+                (star\_trail, 0.3878)
+                (unfocused, 0.5474)
+            };
+            \addplot+[fill=Gold, draw=DarkGoldenrod] coordinates {
+                (satellite, 0.6201)
+                (airplane, 0.8333)
+                (cloud, 0.5689)
+                (obstruction, 0.7908)
+                (star\_trail, 0.6994)
+                (unfocused, 0.8336)
+            };
+            \addplot+[fill=MediumSeaGreen, draw=ForestGreen] coordinates {
+                (satellite, 0.8765)
+                (airplane, 0.8387)
+                (cloud, 0.8263)
+                (obstruction, 0.6688)
+                (star\_trail, 0.8524)
+                (unfocused, 0.9433)
+            };
+            \addplot+[fill=Crimson, draw=DarkRed] coordinates {
+                (satellite, 0.8645)
+                (airplane, 0.7899)
+                (cloud, 0.8234)
+                (obstruction, 0.7709)
+                (star\_trail, 0.8760)
+                (unfocused, 0.8451)
+            };
+            \legend{\texttt{v1} (baseline), \texttt{v1\_ver2}, \texttt{v2\_ver2}, \texttt{v4} (aktuální)}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Zlepšení F1 skóre jednotlivých tříd vad u modelu EfficientNet-B0 napříč klíčovými iteracemi (\texttt{v1}, \texttt{v1\_ver2}, \texttt{v2\_ver2} a \texttt{v4}).}
+    \label{fig:per_class_f1_efficientnet}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar,
+            width=0.96\textwidth,
+            height=7.5cm,
+            bar width=7.5pt,
+            ylabel={F1 skóre v iteraci \texttt{v4} (prahování $0{,}5$)},
+            symbolic x coords={satellite, airplane, cloud, obstruction, star\_trail, unfocused},
+            xticklabels={Satelit, Letadlo, Oblačnost, Překážka, Protažení, Defokus},
+            xtick=data,
+            x tick label style={font=\small},
+            ymin=0,
+            ymax=1.05,
+            ytick={0.0, 0.2, 0.4, 0.6, 0.8, 1.0},
+            ymajorgrids=true,
+            grid style=dashed,
+            legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\footnotesize},
+            enlarge x limits=0.12,
+        ]
+            \addplot+[fill=DarkOrange, draw=DarkOrange!70!black] coordinates {
+                (satellite, 0.7625)
+                (airplane, 0.7273)
+                (cloud, 0.7934)
+                (obstruction, 0.7917)
+                (star\_trail, 0.8426)
+                (unfocused, 0.7757)
+            };
+            \addplot+[fill=RoyalBlue, draw=Navy] coordinates {
+                (satellite, 0.8394)
+                (airplane, 0.5630)
+                (cloud, 0.7949)
+                (obstruction, 0.7500)
+                (star\_trail, 0.8572)
+                (unfocused, 0.7968)
+            };
+            \addplot+[fill=ForestGreen, draw=DarkGreen] coordinates {
+                (satellite, 0.8543)
+                (airplane, 0.7087)
+                (cloud, 0.8562)
+                (obstruction, 0.8621)
+                (star\_trail, 0.8927)
+                (unfocused, 0.7565)
+            };
+            \addplot+[fill=Crimson, draw=DarkRed] coordinates {
+                (satellite, 0.8645)
+                (airplane, 0.7899)
+                (cloud, 0.8234)
+                (obstruction, 0.7709)
+                (star\_trail, 0.8760)
+                (unfocused, 0.8451)
+            };
+            \legend{AstroNet, ResNet-18, MobileNetV3, EfficientNet-B0}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Porovnání F1 skóre všech čtyř architektur CNN po jednotlivých třídách vad v nejnovější iteraci \texttt{v4}.}
+    \label{fig:per_class_f1_v4_models}
+\end{figure}

@@ -1,0 +1,93 @@
+% Grafy vyvoje metrik CNN modelu (Macro F1, Calibrated Macro F1 a Clean Sky Accuracy)
+% Zdroj dat: ../training/iterations/*/iteration.json
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.94\textwidth,
+            height=7.5cm,
+            ylabel={Macro F1 skóre},
+            symbolic x coords={v1, v2, v1\_ver2, v2\_ver2, v3, v4},
+            xtick=data,
+            ymin=0.25,
+            ymax=0.92,
+            ytick={0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9},
+            ymajorgrids=true,
+            grid style=dashed,
+            legend style={at={(0.98,0.04)}, anchor=south east, font=\scriptsize, legend columns=2},
+            every axis plot/.append style={thick, mark size=2.3pt},
+        ]
+            % Standardni Macro F1 (prah 0.5)
+            \addplot[color=DarkOrange, mark=diamond*] coordinates {
+                (v1, 0.4099) (v2, 0.4075) (v1\_ver2, 0.3276) (v2\_ver2, 0.7405) (v3, 0.7319) (v4, 0.7822)
+            };
+            \addplot[color=RoyalBlue, mark=square*] coordinates {
+                (v1, 0.4611) (v2, 0.4562) (v1\_ver2, 0.6415) (v2\_ver2, 0.7864) (v3, 0.7549) (v4, 0.7669)
+            };
+            \addplot[color=ForestGreen, mark=triangle*] coordinates {
+                (v1, 0.4873) (v2, 0.4755) (v1\_ver2, 0.7412) (v2\_ver2, 0.8320) (v3, 0.7912) (v4, 0.8217)
+            };
+            \addplot[color=Crimson, mark=*] coordinates {
+                (v1, 0.4766) (v2, 0.4573) (v1\_ver2, 0.7244) (v2\_ver2, 0.8343) (v3, 0.7578) (v4, 0.8283)
+            };
+
+            % Kalibrovane Macro F1 (v3 a v4 -- optimalni per-class prahy)
+            \addplot[color=DarkOrange, dashed, mark=diamond] coordinates {
+                (v3, 0.7609) (v4, 0.8091)
+            };
+            \addplot[color=RoyalBlue, dashed, mark=square] coordinates {
+                (v3, 0.7741) (v4, 0.8066)
+            };
+            \addplot[color=ForestGreen, dashed, mark=triangle] coordinates {
+                (v3, 0.8222) (v4, 0.8524)
+            };
+            \addplot[color=Crimson, dashed, mark=o] coordinates {
+                (v3, 0.7782) (v4, 0.8584)
+            };
+
+            \legend{
+                AstroNet, ResNet-18, MobileNetV3, EfficientNet-B0,
+                AstroNet (kal.), ResNet-18 (kal.), MobileNetV3 (kal.), EfficientNet-B0 (kal.)
+            }
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Vývoj Macro F1 skóre všech čtyř architektur CNN napříč iteracemi \texttt{v1} až \texttt{v4}. Plné čáry odpovídají výchozímu prahu $0{,}5$, přerušované čáry zobrazují kalibrované Macro F1 po optimalizaci prahových hodnot jednotlivých tříd v iteracích \texttt{v3} a \texttt{v4}.}
+    \label{fig:cnn_macro_f1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.94\textwidth,
+            height=6.8cm,
+            ylabel={Přesnost čisté oblohy (Clean Sky Accuracy)},
+            symbolic x coords={v1, v2, v1\_ver2, v2\_ver2, v3, v4},
+            xtick=data,
+            ymin=0.40,
+            ymax=1.00,
+            ytick={0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0},
+            ymajorgrids=true,
+            grid style=dashed,
+            legend style={at={(0.98,0.04)}, anchor=south east, font=\footnotesize, legend columns=2},
+            every axis plot/.append style={thick, mark size=2.3pt},
+        ]
+            \addplot[color=DarkOrange, mark=diamond*] coordinates {
+                (v1, 0.7203) (v2, 0.7240) (v1\_ver2, 0.4675) (v2\_ver2, 0.9007) (v3, 0.8920) (v4, 0.8955)
+            };
+            \addplot[color=RoyalBlue, mark=square*] coordinates {
+                (v1, 0.7712) (v2, 0.7579) (v1\_ver2, 0.6880) (v2\_ver2, 0.9103) (v3, 0.8968) (v4, 0.9059)
+            };
+            \addplot[color=ForestGreen, mark=triangle*] coordinates {
+                (v1, 0.7868) (v2, 0.7913) (v1\_ver2, 0.8888) (v2\_ver2, 0.9305) (v3, 0.9178) (v4, 0.9256)
+            };
+            \addplot[color=Crimson, mark=*] coordinates {
+                (v1, 0.7993) (v2, 0.7803) (v1\_ver2, 0.8280) (v2\_ver2, 0.9312) (v3, 0.9051) (v4, 0.9185)
+            };
+            \legend{AstroNet, ResNet-18, MobileNetV3, EfficientNet-B0}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Vývoj přesnosti klasifikace čisté oblohy (Clean Sky Accuracy) pro modely CNN napříč iteracemi \texttt{v1} až \texttt{v4}.}
+    \label{fig:cnn_clean_sky_acc}
+\end{figure}

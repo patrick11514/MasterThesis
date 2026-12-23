@@ -1,0 +1,49 @@
+\chapter{Podrobné metriky trénovací iterace \texttt{v4}}
+\label{app:iterations_data}
+
+% Zdroj dat: ../training/iterations/v4/iteration.json
+% TODO: Pripadne doplnit podrobne tabulky dalsich iteraci (v5+).
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Detailní klasifikační metriky (Precision, Recall, F1 a optimální práh $\tau^*$) všech čtyř CNN modelů v iteraci \texttt{v4} (celkem 59\,408 dlaždic, 11\,084 validačních).}
+    \label{tab:v4_per_class_details}
+    \begin{tabular}{llcccc}
+        \toprule
+        \textbf{Model} & \textbf{Třída vady} & \textbf{Precision} & \textbf{Recall} & \textbf{F1 skóre} & \textbf{Opt. práh $\tau^*$} \\
+        \midrule
+        \multirow{6}{*}{\shortstack[l]{\textbf{AstroNet}\\(11,25 MB)\\Cal. F1: 0,8091}}
+            & \texttt{satellite\_streak} & 0,8106 & 0,7197 & 0,7625 & 0,58 \\
+            & \texttt{airplane} & 0,8372 & 0,6429 & 0,7273 & 0,80 \\
+            & \texttt{cloud} & 0,7510 & 0,8408 & 0,7934 & 0,65 \\
+            & \texttt{obstruction} & 0,6786 & 0,9500 & 0,7917 & 0,85 \\
+            & \texttt{star\_trail} & 0,8550 & 0,8306 & 0,8426 & 0,57 \\
+            & \texttt{unfocused\_star} & 0,6769 & 0,9082 & 0,7757 & 0,66 \\
+        \midrule
+        \multirow{6}{*}{\shortstack[l]{\textbf{ResNet-18}\\(43,77 MB)\\Cal. F1: 0,8066}}
+            & \texttt{satellite\_streak} & 0,8626 & 0,8174 & 0,8394 & 0,45 \\
+            & \texttt{airplane} & 0,4810 & 0,6786 & 0,5630 & 0,85 \\
+            & \texttt{cloud} & 0,7346 & 0,8660 & 0,7949 & 0,61 \\
+            & \texttt{obstruction} & 0,6429 & 0,9000 & 0,7500 & 0,85 \\
+            & \texttt{star\_trail} & 0,9081 & 0,8118 & 0,8572 & 0,54 \\
+            & \texttt{unfocused\_star} & 0,6833 & 0,9557 & 0,7968 & 0,82 \\
+        \midrule
+        \multirow{6}{*}{\shortstack[l]{\textbf{MobileNetV3}\\(4,85 MB)\\Cal. F1: 0,8524}}
+            & \texttt{satellite\_streak} & 0,8445 & 0,8644 & 0,8543 & 0,67 \\
+            & \texttt{airplane} & 0,6338 & 0,8036 & 0,7087 & 0,84 \\
+            & \texttt{cloud} & 0,8126 & 0,9047 & 0,8562 & 0,66 \\
+            & \texttt{obstruction} & 0,7979 & 0,9375 & 0,8621 & 0,84 \\
+            & \texttt{star\_trail} & 0,9373 & 0,8523 & 0,8927 & 0,59 \\
+            & \texttt{unfocused\_star} & 0,6207 & 0,9684 & 0,7565 & 0,84 \\
+        \midrule
+        \multirow{6}{*}{\shortstack[l]{\textbf{EfficientNet-B0}\\(18,15 MB)\\Cal. F1: 0,8584}}
+            & \texttt{satellite\_streak} & 0,9084 & 0,8246 & 0,8645 & 0,52 \\
+            & \texttt{airplane} & 0,7460 & 0,8393 & 0,7899 & 0,82 \\
+            & \texttt{cloud} & 0,7885 & 0,8615 & 0,8234 & 0,58 \\
+            & \texttt{obstruction} & 0,6970 & 0,8625 & 0,7709 & 0,81 \\
+            & \texttt{star\_trail} & 0,9458 & 0,8157 & 0,8760 & 0,50 \\
+            & \texttt{unfocused\_star} & 0,7614 & 0,9494 & 0,8451 & 0,82 \\
+        \bottomrule
+    \end{tabular}
+\end{table}

@@ -1,0 +1,33 @@
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.lol
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xmpi
+*.bcf
+*.run.xml
+
+# Compiled thesis PDF
+MasterThesis.pdf
+
+# Minted temporary files
+_minted*
+
+# Editor-specific files
+*.swp
+*.bak
+*.backup
+*.dvi
+*.ps
+*~

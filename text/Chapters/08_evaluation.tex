@@ -1,0 +1,52 @@
+\chapter{Evaluace systému a testování}
+\label{ch:evaluation}
+
+% TODO: Bod 5 zadani -- Celkova evaluace systemu, porovnani statistickeho a AI pristupu, overeni lokalniho dotrenovani a vykonnostni/uzivatelske testovani.
+
+% =========================================================================
+% ZDROJ: text_old/Chapters/8_summary.tex (evaluace statistickeho zakladu)
+% =========================================================================
+\section{Výkonnostní analýza a limity statistického přístupu}
+\label{sec:statistical_evaluation}
+
+\subsection{Výkonnostní analýza a limity diskových operací}
+Pro exaktní ověření propustnosti systému byl v rámci testování využit reálný astrofotografický dataset emisní mlhoviny Rozeta (\textit{Caldwell 49 / NGC 2244}) čítající celkem 1104 surových snímků. Testovací proces zahrnoval kompletní kalibrační řetězec, tedy matematické sloučení desítek dílčích snímků plochého pole (\textit{Flat}), temných snímků (\textit{Dark}) i ofsetů (\textit{Bias}) do příslušných referenčních předloh, následnou aplikaci pixelové aritmetiky na snímky a finální extrakci profilových metrik.
+
+Celkový čas zpracování této sady činil 32 minut. Z podrobné profilace výpočetního času vyplynulo, že samotná kalibrační fáze zabrala 30 minut, což představuje majoritní režii celé pipeline. Přestože matematické výpočty nad maticemi pixelů probíhají masivně paralelně, výpočetní vlákna jsou zásadně limitována synchronním charakterem diskových operací. V současné implementaci totiž každé vlákno v rámci své rutiny sekvenčně provádí načtení surového souboru z disku, jeho kalibraci v paměti a okamžitý zápis výsledku zpět na trvalé úložiště. Procesorový čas je tak degradován čekáním na dokončení I/O operací diskového subsystému.
+
+Jako budoucí optimalizační krok se proto jeví restrukturalizace kalibračního modulu do architektury typu producent--konzument (\textit{Producer-Consumer}). Tento model předpokládá vyčlenění dedikovaných asynchronních vláken určených výhradně pro sekvenční čtení surových dat do sdílené paměťové fronty a paralelní zápis hotových souborů z výstupní fronty na disk. Výpočetní jádra by tak byla kontinuálně saturována čistě matematickými transformacemi pixelů bez blokování I/O operacemi, což by dramaticky zkrátilo celkovou časovou náročnost u extrémně rozsáhlých datových sad.
+
+\subsection{Kritické vyhodnocení úspěšnosti statistických hodnotících algoritmů}
+Z hlediska detekce fatálních geometrických a atmosférických vad v obrazových datech vykazuje navržený deterministický aparát vysokou míru spolehlivosti. Snímky, které jsou znehodnoceny úplným zacloněním oblačností (vedoucím k poklesu počtu detekovaných hvězd pod kritickou mez) nebo závažnými chybami v chodu montáže (projevujícími se protažením profilů hvězd do stop), jsou systémem spolehlivě identifikovány a automaticky vyřazovány.
+
+Limitace lineární kombinace skalárních statistik se však projevují při specifických atmosférických jevech, jako je přechod nízké, poloprůhledné oblačnosti či vysokého závoje. V těchto situacích dochází k dramatickému útlumu difuzního světla z hlubokého vesmíru, což vede k téměř kompletní ztrátě slabých struktur emisních mlhovin v mezihvězdném pozadí. Bodové zdroje s vysokým vlastním jasem (hvězdy) však přesto dokážou touto vrstvou prostoupit s dostatečným odstupem signálu od šumu, což segmentačnímu algoritmu stále umožňuje jejich úspěšnou extrakci.
+
+V důsledku matematické zranitelnosti implementovaného modelu výpočtu kontrastu pozadí, který v těchto hraničních stavech nedokáže dostatečně penalizovat plošnou ztrátu transparentnosti mikrokontrastu mlhoviny, systém takto degradované snímky chybně klasifikuje jako vyhovující a propouští je do dalšího zpracování.
+
+Tento jev jasně ilustruje Obrázek~\ref{fig:score_comparison}. Při srovnání dvou expozic se shodně vypočteným relativním skóre $0.5$ je patrné, že pevně stanovené váhové koeficienty nedokážou flexibilně kompenzovat vzájemnou korelaci mezi jasem pozadí a lokální transparentností. Jeden ze snímků vykazuje optimální strukturální data, zatímco druhý je pro finální skládání vědeckých dat nepoužitelný. Nutnost neustálého manuálního ladění (\textit{tweakingu}) prahových hodnot pro různé typy oblohy a snímačů potvrzuje limity čistě matematického modelování a tvoří klíčový argument pro přechod k metodologické fázi hlubokého učení.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{images/score_comparison.png}
+    \caption{Srovnání dvou expozic se shodným vypočteným skóre (0,5).}
+    \label{fig:score_comparison}
+\end{figure}
+
+% =========================================================================
+% NOVE SEKCE PRO EVALUACI DIPLOMOVE PRACE
+% =========================================================================
+\section{Vyhodnocení AI modelů na reálných pozorovacích datech}
+\label{sec:ai_evaluation}
+% TODO: Kvalitativni i kvantitativni evaluace nad ruznymi optickymi sestavami (RedCat, Guidescope, FlexTube, verejne archivy), matice zamen, analyza falesne pozitivnich/negativnich detekci (grid_verify.py).
+
+\section{Porovnání statistického, AI a hybridního přístupu}
+\label{sec:hybrid_comparison}
+% TODO: Prime srovnani presnosti, rychlosti a spolehlivosti mezi ciste statistickym hodnocenim, samotnou CNN a jejich kombinaci.
+
+\section{Ověření mechanismu lokálního dotrénování}
+\label{sec:finetuning_evaluation}
+% TODO: Experimenty prokazujici zlepseni presnosti na lokalnich datech uzivatele bez degradace globalnich vah na referencnim testovacim datasetu.
+
+\section{Výkonnostní a funkční testování desktopové aplikace}
+\label{sec:app_testing}
+% TODO: Mereni latence inference (ONNX CPU/GPU), pametove narocnosti, rychlosti kalibrace po optimalizaci a stability uzivatelskeho rozhrani.

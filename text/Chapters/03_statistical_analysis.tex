@@ -1,0 +1,190 @@
+\chapter{Fyzikální a statistické metody analýzy snímků}
+\label{ch:statistical_analysis}
+
+% =========================================================================
+% ZDROJ: text_old/Chapters/3_star_extraction.tex
+% =========================================================================
+Tato kapitola stručně popisuje základní matematické a fyzikální principy, pomocí kterých analyzujeme tvar hvězd a vlastnosti pozadí na astronomických snímcích. Abychom dokázali spolehlivě zhodnotit kvalitu pořízené expozice, musíme vzít surová data z kamery -- tedy obyčejnou mřížku pixelů nesoucí číselné hodnoty jasu -- a matematicky je přepočítat na skutečné fyzikální vlastnosti vyfocených objektů. Zjišťujeme z nich tak například \textbf{celkové množství světla (flux) a přesnou velikost nebo tvar hvězdy} oddělené od rušivého jasu pozadí.
+
+\section{Profilování bodových zdrojů (FWHM vs. HFR)}
+\label{sec:fwhm_hfr}
+
+Kvantifikace průměru hvězd slouží jako primární indikátor zaostření a okamžitého stavu atmosférického neklidu (\textit{seeing}). Distribuce jasu bodového zdroje je v ploše snímače popsaná funkcí rozptylu bodu --- PSF. Tradičně se pro tento účel využívá aproximace Gaussovou funkcí a měření metriky FWHM, která udává šířku profilu v polovině jeho maximální intenzity. Pro ideální izotropní distribuci platí vztah:
+\begin{equation}
+\text{FWHM} \approx 2.35482 \cdot \sigma
+\end{equation}
+kde $\sigma$ reprezentuje směrodatnou odchylku rozdělení jasu. Výpočetní jádro systému využívá pro odhad FWHM adaptivní modifikaci, pracující s délkami poloos $a$ a $b$, získanými z prostorových momentů obrazu~\cite{sextractor}: $\text{FWHM} = 2.3548203 \cdot \sqrt{a \cdot b}$.
+
+Tento matematický model však vykazuje závažné limity při silném rozostření. U zrcadlových dalekohledů dochází vlivem centrálního stínění sekundárním zrcadlem k deformaci PSF do tvaru mezikruží (toroidu). Gaussovo prokládání v takovém případě selhává, algoritmus nedokáže spolehlivě lokalizovat vrchol amplitudy a vypočtená hodnota FWHM ztrácí stabilitu.
+
+Z tohoto důvodu se jako robustnější klasifikační alternativa zavádí poloměr polovičního toku energie --- HFR (respektive průměr HFD, kde platí $\text{HFD} = 2 \cdot \text{HFR}$). Tato integrální metrika definuje poloměr kruhové apertury kolem těžiště hvězdy, uvnitř které se nachází přesně polovina celkového emitovaného světelného toku $F_{\text{total}}$~\cite{hfr}:
+\begin{equation}
+\int_{0}^{R_{\text{HFR}}} 2\pi r \cdot [I(r) - I_{\text{bg}}] \, dr = \frac{1}{2} F_{\text{total}}
+\end{equation}
+
+Protože HFR integruje energii z celé plochy objektu, vykazuje vysokou odolnost vůči vysokofrekvenčnímu šumu a lineárně škáluje i u prstencových profilů rozostřených hvězd. V systému se proto HFR využívá ke sledování stability zaostření napříč nocí, zatímco FWHM slouží jako doplňkový indikátor pro detekci směrového rozmazání snímku.
+
+\section{Centrální momenty obrazu a výpočet excentricity}
+\label{sec:eccentricity}
+
+Excentricita popisuje míru eliptického protažení hvězd a indikuje mechanické či atmosférické poruchy, jako jsou chyby pointace montáže, průhyby tubusu nebo poryvy větru. Výpočet tvarových parametrů bodových zdrojů vychází z teorie prostorových momentů diskrétní distribuce intenzit $I(x, y)$ řádu $(p+q)$~\cite{popowicz}:
+\begin{equation}
+M_{pq} = \sum_{x} \sum_{y} x^p y^q \cdot I(x, y)
+\end{equation}
+
+Z momentů nultého a prvního řádu se určují souřadnice těžiště objektu $(\bar{x}, \bar{y})$. Pro zajištění invariance vůči posunutí v ploše snímače se následně počítají centrální momenty druhého řádu $\mu_{pq}$, ze kterých se konstruuje symetrická matice kovariance:
+\begin{equation}
+\mathbf{\Sigma} = \frac{1}{M_{00}} \begin{pmatrix} \mu_{20} & \mu_{11} \\ \mu_{11} & \mu_{02} \end{pmatrix}
+\end{equation}
+
+Analytickým řešením této matice (nalezením vlastních čísel) se získávají délky hlavní poloosy $a$ a vedlejší poloosy $b$ aproximační elipsy jasu hvězdy~\cite{sextractor}. Finální excentricita $\epsilon$ je pak definována poměrem těchto geometrických poloos~\cite{sextractor}:
+\begin{equation}
+\epsilon = \sqrt{1 - \frac{b^2}{a^2}}
+\end{equation}
+
+Veličina nabývá hodnot v intervalu $\langle 0, 1)$, kde $0$ značí dokonalou kružnici. Excentricita vstupuje do lineárního hodnocení kvality snímku s váhou $W_{\text{ecc}} = 0.6$ a zároveň slouží v kombinaci s poměrem $\text{HFD}/\text{FWHM}$ v ochranné logice systému. Pokud průměrná excentricita překročí hodnotu $0.6$, snímek vykazuje závažné protažení hvězd (např. vlivem selhání pointace) a je automaticky vyřazen, čímž se zabrání poškození datové sady.
+
+\section{Mřížkový odhad pozadí a filtrace šumu}
+\label{sec:background_estimation}
+
+Pro úspěšnou extrakci hvězd je nutné ze snímků odstranit parazitní signál pozadí způsobený svitem oblohy či světelným znečištěním. Prostorové změny pozadí se modelují rozdělením obrazu do mřížky buněk o velikosti $64 \times 64$ pixelů. Uvnitř každé buňky se pomocí iterativního algoritmu \textit{sigma-clipping} izoluje čistá úroveň pozadí a určí směrodatná odchylka šumu RMS~\cite{sextractor, popowicz}. Výsledná diskrétní mapa je vyhlazena filtrem o velikosti $3 \times 3$ buňky a následně odečtena od původního obrazu.
+
+Detekční práh pro extrakci hvězd se stanovuje na trojnásobek globálního šumu ($3\sigma$) nad úroveň pozadí~\cite{sextractor}:
+\begin{equation}
+\text{Práh} = 3.0 \cdot \text{RMS}_{\text{global}}
+\end{equation}
+
+Poměr globálního pozadí a jeho doprovodné hodnoty RMS se ukládá jako metrika kontrastu pozadí, která citlivě reaguje na přechod oblačnosti a změny transparentnosti oblohy. Pokud tato hodnota překročí kritickou mez $15.0$, ochranná logika expozici okamžitě vyřadí, čímž se zajistí vysoký kontrast a čistota datové sady před spuštěním finálních kalibračních a skládacích procesů.
+
+% =========================================================================
+% ZDROJ: text_old/Chapters/4_calibration.tex
+% =========================================================================
+\section{Výpočetní zpracování signálu a kalibrace obrazu}
+\label{sec:calibration}
+
+Surová obrazová data získaná z astronomických senzorů obsahují kromě užitečného signálu z vesmírných objektů také řadu systematických i náhodných chyb, jako jsou tepelný šum, čtecí šum elektroniky, prachové částice v optické cestě a vinětace. Pro vědecké a fotometrické využití je nezbytné tyto artefakty matematicky odstranit pomocí procesu kalibrace.
+
+\subsection{Statistické kalibrace referenčních snímků}
+Kalibrace surových snímků vyžaduje precizní vytvoření čistých kalibračních předloh (tzv. \textit{Master} snímků), které vznikají integrací (stackingem) většího počtu dílčích expozic. Tento proces zásadně zvyšuje poměr signálu a šumu (\textbf{SNR}) a odstraňuje náhodné jevy, jako jsou zásahy částicemi kosmického záření. V rámci aplikační logiky jsou pro různé typy kalibračních dat aplikovány odlišné statistické přístupy:
+
+\textbf{Master Dark (Temný snímek):}
+Cílem temného snímku je mapovat tepelný šum a čtecí šum senzoru v naprosté tmě. Pro výpočet \textit{Master Dark} algoritmus využívá metodu \textbf{Sigma-Clipped Mean} (průměr s ořezem extrémních hodnot), pokud je k dispozici 6 a více dílčích snímků. Výpočet je implementován pomocí dvouprůchodového Welfordova algoritmu (Two-pass Welford algorithm)~\cite{welford1962}. V prvním průchodu se z proudu dat (streaming reads) vypočítá průměr a čitatel rozptylu ($M_2$), ve druhém průchodu se aplikuje ořez hodnot přesahujících stanovený limit (typicky $3\sigma$) a vypočítá se finální průměr. Tento přístup nevyžaduje načtení všech souborů do operační paměti současně a efektivně eliminuje náhodné extrémy, jako jsou stopy kosmického záření. V případě 5 a méně snímků se algoritmus automaticky přepíná na výpočet mediánu.
+
+\textbf{Master Flat a Master Bias:}
+Ofsetové snímky (\textit{Bias}) mapují fixní čtecí vzor senzoru při nulové expozici, zatímco snímky plochého pole (\textit{Flat}) korigují nerovnoměrné osvětlení čipu (vinětaci) a stíny prachových částic. Pro oba tyto typy je plošně využíván \textbf{paralelní výpočet mediánu} nezávisle na počtu snímků. Medián je z podstaty vysoce robustní vůči lokálním anomáliím (např. ojedinělé defekty nebo kosmické záření) a snímky plochého pole jsou přirozeně natolik uniformní, že výpočet průměru nepřináší žádný benefit. Aby byl výpočet co nejrychlejší a paměťově úsporný, neprovádí se úplné třídění polí se složitostí $O(n \log n)$, ale využívá se nestabilní selekční algoritmus (\texttt{select\_nth\_unstable}), který dokáže najít medián v lineárním čase $O(n)$~\cite{hoare1961find}.
+
+Veškeré tyto výpočty jsou masivně paralelizovány knihovnou \textit{Rayon}\footnote{\url{https://crates.io/crates/rayon}}. \textit{Master Flat} je po svém složení navíc normalizován -- je vydělen svou vlastní maximální hodnotou pro dosažení jednotkového zisku (unity gain).
+
+\subsection{Pixelová aritmetika a redukce systematických chyb}
+Následný proces kalibrace dat probíhá striktně na úrovni jednotlivých pixelů. Pojem \uv{matematická redukce} je často nahrazován přesnějším termínem \textit{pixelová aritmetika}, jelikož se na každou buňku obrazové matice aplikují základní matematické operátory (sčítání, odčítání, násobení, dělení).
+
+Základní rovnicí pro plnou kalibraci astronomického snímku je redukce temného proudu, následovaná korekcí plochého pole~\cite{berry2005}:
+\begin{equation}
+    \text{Kalibrovaný snímek} = \frac{\text{Surový snímek (Light)} - \text{Master Dark}}{\text{Master Flat}}
+\end{equation}
+
+\textbf{Použití a redundance Bias snímků:} Při kalibraci se často řeší, zda používat ofsetové snímky (\textit{Bias}), které zachycují základní čtecí šum elektroniky kamery. V našem moderním zpracování platí tato jednoduchá logika:
+\begin{enumerate}
+    \item \textbf{Pokud máme k dispozici Master Dark:} Bias snímek v tomto případě \textbf{zcela vynecháváme}, protože by byl nadbytečný a výslednému obrazu by dokonce uškodil. Každý temný snímek (\textit{Dark}) už v sobě totiž základní čtecí šum přirozeně obsahuje. Jelikož náš algoritmus přesně páruje temné snímky tak, aby měly totožnou expozici a teplotu jako snímky světelné (\textit{Light}), nemusíme je nijak uměle přepočítávat a škálovat.
+    Díky tomu stačí provést jeden jednoduchý krok: $\text{Light} - \text{Dark}$. Starší a zastaralé poučky někdy radí odečítat Bias od obou snímků zvlášť pomocí rovnice $(\text{Light} - \text{Bias}) - (\text{Dark} - \text{Bias})$. Přestože to matematicky vychází nastejno, z hlediska fyziky obrazu jde o obrovskou chybu. Při zpracování digitálního obrazu totiž platí, že každá další sčítací nebo odčítací operace zvyšuje celkový šum~\cite{howell2006} podle statistického pravidla $\sigma_{\text{result}} = \sqrt{\sigma_1^2 + \sigma_2^2}$. Pokud bychom Bias do rovnice zbytečně zařadili, provedli bychom místo jedné čisté operace rovnou tři. Tím bychom do výsledné fotky zbytečně dvakrát přimíchali šum obsažený v samotném Bias snímku a zbytečně si tak snížili cenný odstup signálu od šumu.
+    \item \textbf{Pokud Master Dark nemáme:} Teprve v situaci, kdy pro dané světelné snímky temné snímky vůbec nemáme (nebo mají zcela odlišnou expozici), přichází na řadu \textit{Master Bias}. V takovém případě ho odečítáme přímo od světelného snímku. Sice se tím nedokážeme zbavit nahromaděného tepelného šumu senzoru, ale odečtením Biasu se zbavíme alespoň onoho fixního čtecího šumu kamery.
+\end{enumerate}
+
+\textbf{Korekce optických vad:}\\
+Proces dělení korespondujícím pixelem z \textit{Master Flat} snímku odstraňuje artefakty nerovnoměrného osvětlení optické soustavy. Pixely na okrajích surového obrazu, které jsou vlivem vinětace tmavší, jsou při kalibraci děleny menší hodnotou z \textit{Master Flat} snímku, čímž se jejich světelný tok (flux) matematicky \uv{dorovná} na úroveň středu pole. Díky integrální normalizaci \textit{Master Flat} snímku při jeho tvorbě nedochází při finálním dělení k nežádoucímu posunu celkové škály jasů ani ke zkreslení absolutních hodnot pixelů.
+
+% =========================================================================
+% ZDROJ: text_old/Chapters/6_stretching.tex
+% =========================================================================
+\section{Nelineární transformace dynamického rozsahu a vizualizace}
+\label{sec:visualization}
+
+Surová data z digitálních snímačů alokují většinu užitečného signálu těsně nad úrovní šumu pozadí (viz Obrázek~\ref{fig:histogram}, kde levá část (černá barva) představuje šum a pravá sestupná hrana (červená barva) obsahuje užitečná data). V důsledku tohoto vysokého dynamického rozsahu se lineární obraz při běžném zobrazení jeví jako téměř zcela černý. Pro účely lidského vyhodnocení je nutné aplikovat nelineární transformaci midtonů (STF -- \textit{Screen Transfer Function}), jejíž matematický model byl převzat z astronomického softwaru PixInsight\footnote{\url{https://pixinsight.com/}} a adaptován pro potřeby navrženého systému\footnote{\url{https://pixinsight.com/forum/index.php?threads/programmatic-way-to-do-an-stf-autostretch.6659/}}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/histogram.png}
+    \caption{Zobrazení histogramu před nelineární transformací.}
+    \label{fig:histogram}
+\end{figure}
+
+Z důvodu úspory výpočetního času systém neanalyzuje miliony pixelů každého snímku, ale provádí statistické vzorkování (analýzu každého stého pixelu). Z tohoto vzorku se vypočítává robustní mediánová absolutní odchylka (MAD), která slouží k přesnému odhadu šumu pozadí bez zkreslení jasnými hvězdami. Následně se stanovují ořezové body pro nelineární roztažení histogramu. Systém podporuje režim propojených barevných kanálů pro zachování barevné věrnosti i režim nezávislých kanálů, který automaticky eliminuje silné barevné závoje způsobené světelným znečištěním.
+
+\subsection{Hardwarová akcelerace vykreslování}
+Opakovaný přepočet nelineárního strečinku na úrovni CPU při každé změně parametrů nebo při rychlém přepínání snímků by vedl k neakceptovatelným latencím rozhraní. Výpočetní jádro proto surová data pouze normalizuje a předává je do prezentační vrstvy ve formě čistých textur. Výsledný efekt této transformace a okamžitého zobrazení skrytých detailů v uživatelském rozhraní je znázorněn na Obrázku~\ref{fig:autostf_preview}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/stretched.png}
+    \caption{Vizualizace astronomického snímku po aplikaci automatické nelineární transformace jasu (AutoSTF).}
+    \label{fig:autostf_preview}
+\end{figure}
+
+Vlastní nelineární transformace jasu a mapování histogramu probíhá v reálném čase přímo na grafické kartě počítače. K tomuto účelu se využívají vlastní WebGL fragment shadery. Výpočetní zátěž se tím přenáší z procesoru na vysoce paralelní architekturu GPU, což umožňuje naprosto plynulé procházení a renderování snímků s nulovou latencí uživatelského rozhraní.
+
+% =========================================================================
+% ZDROJ: text_old/Chapters/7_quality_calculation.tex
+% =========================================================================
+\section{Statistické hodnocení kvality snímků}
+\label{sec:grading}
+
+Tato sekce se zabývá rozhodovací logikou statistického hodnotícího systému, který automatizuje proces třídění a vyřazování expozic. Architektura podsystému kombinuje exaktní fyzikální limity s relativními statistickými modely, což umožňuje pružně reagovat na proměnlivé podmínky během akvizičních nocí.
+
+\subsection{Režimy vyhodnocování (Globální vs. relační analýza)}
+Systém nabízí dva konfigurovatelné režimy pro relativní porovnávání snímků, které zásadně ovlivňují chování statistického modelu a výpočet distribucí:
+\begin{enumerate}
+    \item \textbf{Lokální režim (po skupinách):} Statistické distribuce a mezní hodnoty se konstruují nezávisle pro každou pozorovací relaci (noc). Tento přístup je vysoce inertní vůči dlouhodobým změnám atmosférických podmínek a je ideální pro izolované zpracování dat, kde kvalita z jedné noci nesmí ovlivnit přísnost klasifikace noci druhé.
+    \item \textbf{Globální režim (křížový):} Výpočet normálního rozdělení a směrodatných odchylek probíhá napříč celým importovaným datasetem bez ohledu na datum pořízení. Tento režim nachází uplatnění při dlouhodobých projektech (tzv. \textit{multi-night projekty}), kdy je žádoucí vyřadit všechny snímky podprůměrné kvality vzhledem k celkovému historickému standardu dané optické soustavy.
+\end{enumerate}
+
+\subsection{Dvouprůchodový matematický hodnotící model}
+Vlastní analýza kvality probíhá sekvenčně ve dvou oddělených průchodech. V prvním průchodu se provádí extrakce absolutních geometrických a kontrastních charakteristik z každé obrazové matice (počet hvězd, index HFD, excentricita a kontrast pozadí). Z těchto normalizovaných hodnot se pomocí lineární kombinace s pevně stanovenými penalizačními vahami vypočítává surové skóre kvality. Použité konstanty a matematické limity pro výpočet surového skóre jsou uvedeny v Tabulce~\ref{tab:constants}.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \caption{Přehled interních konstant, vah a matematických limitů statistického modelu.}
+    \label{tab:constants}
+    \begin{tabular}{lllc}
+        \toprule
+        \textbf{Metrika} & \textbf{Váhová konstanta ($W$)} & \textbf{Saturační limit pro optimum} & \textbf{Maximální penalizace} \\
+        \midrule
+        Počet hvězd & $W_{\text{star}} = 1.0$ & $5000$ hvězd & $0$ hvězd \\
+        Profil FWHM & $W_{\text{fwhm}} = 1.0$ & $\le 1.5$ px & $\ge 6.0$ px \\
+        Kontrast pozadí & $W_{\text{bg}} = 1.5$ & \textit{Minimální RMS} & $\text{Kontrast} \ge 10.0$ \\
+        Excentricita & $W_{\text{ecc}} = 0.6$ & $0.0$ (dokonalá kružnice) & $\ge 0.6$ \\
+        Profil stopy (\textit{Trail}) & $W_{\text{trail}} = 2.0$ & Bez lineárních prvků & Detekován průtah \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Ve druhém průchodu dochází k transformaci surového bodování na relativní skóre v rozsahu $\langle 0.0, 1.0 \rangle$ pomocí konstrukce lokální nebo globální Gaussovy distribuční křivky. Pozice snímku v této statistické distribuci určuje jeho finální zařazení metodou tří směrodatných odchylek ($3\sigma$).
+
+Kromě automatické kategorizace systém implementuje sekundární hodnotící vrstvu, která dává uživateli plnou kontrolu nad výslednou přísností selekce. Prostřednictvím konfiguračního rozhraní (viz Obrázek~\ref{fig:thresholding}) lze dynamicky měnit spodní hranici akceptovatelnosti (\textit{rejection threshold}). Změna tohoto parametru okamžitě spustí znovu výpočet metrik a zajistí znovu klasifikaci snímků do správných kategorií na základě nové hranice akceptovatelnosti.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.60\textwidth]{images/treshold_settings.png}
+    \caption{Konfigurační panel uživatelského rozhraní pro dynamické nastavení prahových hodnot a spodní hranice akceptovatelnosti relativního skóre.}
+    \label{fig:thresholding}
+\end{figure}
+
+\subsection{Ochranná logika a deterministické pojistky}
+Aby se zabránilo selhání relativního statistického modelu v anomálních situacích (například pokud jsou vlivem souvislé oblačnosti znehodnoceny všechny snímky z dané noci, což by u čistě relativního modelu vedlo k chybnému schválení nejméně poškozených expozic), systém obsahuje autonomní ochranné pojistky.
+
+Snímek je okamžitě klasifikován stavem vyřazení s příslušným chybovým hlášením bez ohledu na svou pozici v normálním rozdělení, pokud nastane jedno z následujících kritérií:
+\begin{itemize}
+    \item Celkový počet detekovaných bodových zdrojů klesne pod kritickou mez, což indikuje přítomnost husté oblačnosti nebo technické selhání expozice.
+    \item Průměrná excentricita profilů hvězd překročí pevný práh $0.6$, což detekuje závažné mechanické chyby v pointaci montáže nebo přítomnost výrazných stop družic a meteorů (\textit{star trails}).
+    \item Globální kontrast pozadí překročí absolutní kritickou hodnotu $15.0$ vlivem extrémního rozptylu světla na vysoké oblačnosti či při náhlém osvícení měsícem.
+\end{itemize}
+
+Všechny tyto metriky jsou zobrazeny v UI a dovolují jednoduše uživateli vybrat zamítnuté (rejected) snímky a buď provést jejich smazání, nebo je přesunout do jiné složky (viz Obrázek~\ref{fig:metrics_list}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/table.png}
+    \caption{Ukázka vygenerovaného seznamu analyzovaných souborů v uživatelském rozhraní se zobrazením vypočtených fyzikálních metrik a finálního stavu.}
+    \label{fig:metrics_list}
+\end{figure}
